@@ -150,6 +150,7 @@ Citation metrics already come back with every paper from `/search` and `/papers/
 | `POST /insights` | **Built.** Cross-field connections, transferable methods and research gaps from the papers whose ids you pass (2 to 12). Every item cites at least one of them; items that cite nothing are dropped. Labelled AI-generated. |
 | `POST /analytics` | *Not needed.* The Analytics page works out its statistics in the browser from the search results. |
 | `POST /network` | **Built.** Citation links (one paper cites another) and shared-reference links among up to 60 papers, from OpenAlex reference lists. |
+| `POST /shares`, `GET /shares/{id}` | **Built.** Share links. The server reruns (or reuses its cached copy of) the search and the AI answer, never data the browser sent, and keeps the copy for up to 30 days under a short id. The free host wipes it on redeploy; an expired link just runs the search again. |
 | `POST /help` | **Built.** The chatbot on every page: explains how to use QuillVerge (from a fixed site guide) and answers about up to 8 papers of the current search with [n] citations. It never answers research questions from memory; it suggests a search instead. Labelled AI-generated. |
 | `GET/POST /library` | *Not needed.* The Library lives in the browser (localStorage). |
 | `POST /citations` | *Not needed.* Citations are formatted in the browser. |

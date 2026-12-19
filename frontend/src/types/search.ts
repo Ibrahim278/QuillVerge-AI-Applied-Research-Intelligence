@@ -1,5 +1,6 @@
 // Mirrors backend/app/schemas/search.py. Keep the two in sync.
 
+import type { Answer } from './ai'
 import type { Discipline, Paper, PaperMetrics, Source } from './paper'
 
 export interface SearchResult {
@@ -37,3 +38,22 @@ export interface SearchResponse {
 }
 
 export type SortBy = 'relevance' | 'citations' | 'year'
+
+/** A search saved on the server under a short id, so a link opens it as it was shared. */
+export interface SharedSearch {
+  id: string
+  params: {
+    q: string
+    disciplines: Discipline[]
+    sort: SortBy
+    year_from: number | null
+    year_to: number | null
+    open_access: boolean | null
+    min_citations: number | null
+    limit: number
+  }
+  response: SearchResponse
+  answer: Answer | null
+  answer_paper_ids: string[]
+  created_at: string
+}

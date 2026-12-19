@@ -1,6 +1,6 @@
 import { useMemo } from 'react'
 import { Link, useSearchParams } from 'react-router'
-import { useSearch } from '../api/hooks'
+import { useSearch, useSharedSearch } from '../api/hooks'
 import { pagePath, readSearchParams, SORTS } from '../api/searchParams'
 import { AiAnswerPanel } from '../components/AiAnswerPanel'
 import { DisciplineBadge } from '../components/DisciplineBadge'
@@ -10,6 +10,7 @@ import { PaperCard } from '../components/PaperCard'
 import { SearchForm } from '../components/SearchForm'
 import { SlowHint } from '../components/SlowHint'
 import { SourceStatusBar } from '../components/SourceStatusBar'
+import { ShareButton } from '../components/ShareButton'
 import { TimeSavedBadge } from '../components/TimeSavedBadge'
 import { DISCIPLINE_LABELS, DISCIPLINES, formatFetched, type Discipline, type SearchResult } from '../types'
 
@@ -36,10 +37,13 @@ export default function ResultsPage() {
   const [params, setParams] = useSearchParams()
   const search = useMemo(() => readSearchParams(params), [params])
   const view = params.get('view') === 'list' ? 'list' : 'fields'
-  const { data, isPending, isError, error, isFetching, dataUpdatedAt, refetch } = useSearch(search)
+  const shareId = params.get('s')
+  const share = useSharedSearch(shareId, search)
+  const { data, isPending, isError, error, isFetching, dataUpdatedAt, refetch } = useSearch(search, !share.waiting)
 
   const update = (changes: Record<string, string | string[] | undefined>) => {
     const next = new URLSearchParams(params)
+    next.delete('s') // a changed search is no longer the shared one
     for (const [key, value] of Object.entries(changes)) {
       next.delete(key)
       for (const v of Array.isArray(value) ? value : value ? [value] : []) next.append(key, v)
@@ -65,7 +69,18 @@ export default function ResultsPage() {
   return (
     <section className="mx-auto max-w-6xl px-4 py-8">
       <p className="text-sm text-gray-500">Results for</p>
-      <h1 className="text-2xl font-semibold text-brand-900">{search.q}</h1>
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <h1 className="text-2xl font-semibold text-brand-900">{search.q}</h1>
+        {data && data.results.length > 0 && <ShareButton search={search} answerPaperIds={topIds(data.results)} />}
+      </div>
+      {shareId && share.shared && (
+        <p className="mt-2 text-sm text-gray-600">
+          Shared search, saved {formatFetched(share.shared.created_at)}. These are the results the sender saw.
+        </p>
+      )}
+      {shareId && share.expired && (
+        <p className="mt-2 text-sm text-gray-600">This shared link has expired, so the search is running again.</p>
+      )}
 
       <div className="mt-6 grid gap-6 lg:grid-cols-[260px_1fr]">
         <aside className="space-y-5 text-sm" aria-label="Filters">
@@ -181,7 +196,8 @@ export default function ResultsPage() {
             </div>
           </div>
 
-          {isPending && (
+          {share.waiting && <p className="mt-10 text-center text-gray-500">Opening the shared search…</p>}
+          {isPending && !share.waiting && (
             <div className="mt-10">
               <p className="text-center text-gray-500">Searching four sources…</p>
               <SlowHint />
