@@ -18,10 +18,10 @@ export const DISCIPLINES: Exclude<Discipline, 'other'>[] = [
 
 /** Tailwind classes per discipline, matching the favicon colours. */
 export const DISCIPLINE_STYLES: Record<Discipline, { dot: string; badge: string }> = {
-  mechanical: { dot: 'bg-mechanical', badge: 'border-mechanical/40 bg-mechanical/10 text-[#a35f00]' },
-  civil: { dot: 'bg-civil', badge: 'border-civil/40 bg-civil/10 text-[#1f6b2e]' },
-  electrical: { dot: 'bg-electrical', badge: 'border-electrical/40 bg-electrical/10 text-[#13568f]' },
-  health_care: { dot: 'bg-health', badge: 'border-health/40 bg-health/10 text-[#a0204f]' },
+  mechanical: { dot: 'bg-mechanical', badge: 'border-mechanical/40 bg-mechanical/10 text-[#a35f00] dark:text-[#ffc078]' },
+  civil: { dot: 'bg-civil', badge: 'border-civil/40 bg-civil/10 text-[#1f6b2e] dark:text-[#8ce99a]' },
+  electrical: { dot: 'bg-electrical', badge: 'border-electrical/40 bg-electrical/10 text-[#13568f] dark:text-[#a5d8ff]' },
+  health_care: { dot: 'bg-health', badge: 'border-health/40 bg-health/10 text-[#a0204f] dark:text-[#fcc2d7]' },
   other: { dot: 'bg-gray-400', badge: 'border-gray-300 bg-gray-100 text-gray-600' },
 }
 
