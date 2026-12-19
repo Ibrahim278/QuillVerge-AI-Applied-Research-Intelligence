@@ -15,4 +15,5 @@ async def network(req: NetworkRequest) -> Network:
     try:
         return await build_network(req.paper_ids)
     except SourceError as exc:
-        raise HTTPException(status_code=502, detail=str(exc)) from exc
+        # SourceError text is user-safe (no URLs or keys); details are in the server log.
+        raise HTTPException(status_code=503, detail=f"Could not load citation links. {exc}") from exc

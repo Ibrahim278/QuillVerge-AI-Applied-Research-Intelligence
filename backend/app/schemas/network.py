@@ -22,5 +22,7 @@ class Network(BaseModel):
 
     links: list[NetworkLink]
     resolved: list[str] = Field(description="Paper ids that OpenAlex knew, so links could be checked.")
+    incomplete: bool = Field(default=False, description="True if some OpenAlex lookups failed, so links may be missing.")
+    note: str | None = Field(default=None, description="Why the map is incomplete, in plain words.")
     source: Literal["openalex"] = "openalex"
     fetched_at: datetime

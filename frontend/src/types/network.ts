@@ -13,6 +13,10 @@ export interface Network {
   links: NetworkLink[]
   /** Paper ids OpenAlex knew, so their links could be checked. */
   resolved: string[]
+  /** True if some OpenAlex lookups failed, so links may be missing. */
+  incomplete: boolean
+  /** Why the map is incomplete, in plain words. */
+  note: string | null
   source: 'openalex'
   fetched_at: string
 }

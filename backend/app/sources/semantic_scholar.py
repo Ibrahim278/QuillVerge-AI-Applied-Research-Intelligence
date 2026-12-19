@@ -9,7 +9,7 @@ import httpx
 from app.core.config import get_settings
 from app.schemas import Author, Paper, PaperMetrics, Source
 from app.sources import disciplines
-from app.sources.base import RateLimiter, SearchHit, SourceError, clean_text, normalize_doi, paper_id
+from app.sources.base import RateLimiter, SearchHit, SourceError, clean_text, normalize_doi, paper_id, source_error
 
 BASE_URL = "https://api.semanticscholar.org/graph/v1"
 FIELDS = ",".join(
@@ -98,7 +98,7 @@ class SemanticScholarConnector:
             resp.raise_for_status()
             item = resp.json()
         except (httpx.HTTPError, ValueError) as exc:
-            raise SourceError(f"Semantic Scholar: {exc}") from exc
+            raise source_error("Semantic Scholar", exc) from exc
         return parse_paper(item, datetime.now(timezone.utc)) if item.get("title") else None
 
     async def search(self, client: httpx.AsyncClient, query: str, limit: int) -> list[SearchHit]:
@@ -108,6 +108,6 @@ class SemanticScholarConnector:
             resp.raise_for_status()
             data = resp.json()
         except (httpx.HTTPError, ValueError) as exc:
-            raise SourceError(f"Semantic Scholar: {exc}") from exc
+            raise source_error("Semantic Scholar", exc) from exc
         fetched_at = datetime.now(timezone.utc)
         return [parse_paper(p, fetched_at) for p in data.get("data") or [] if p.get("title")]

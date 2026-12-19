@@ -2,19 +2,17 @@
 references, from OpenAlex reference lists. Nothing is inferred: every link is a
 reference that OpenAlex records."""
 
-import asyncio
 from collections import Counter
 from datetime import datetime, timezone
 from itertools import combinations
 
 import httpx
 
-from app.core.config import get_settings
 from app.db.store import ModelCache
 from app.schemas.network import Network, NetworkLink
-from app.sources.base import SourceError, make_client, normalize_doi
+from app.sources import openalex
+from app.sources.base import SourceError, log, make_client, normalize_doi, source_error
 
-BASE_URL = "https://api.openalex.org"
 BATCH = 50
 MIN_SHARED = 2  # shared references needed for a "shared_refs" link
 MAX_SHARED_LINKS = 80  # strongest only, so the map stays readable
@@ -50,14 +48,12 @@ def _filters(paper_ids: list[str]) -> list[tuple[str, dict[str, str]]]:
 
 async def _fetch(client: httpx.AsyncClient, flt: str) -> list[dict]:
     params = {"filter": flt, "select": "id,doi,ids,referenced_works", "per_page": "100"}
-    if email := get_settings().openalex_email:
-        params["mailto"] = email
     try:
-        resp = await client.get(f"{BASE_URL}/works", params=params)
+        resp = await openalex.request(client, "/works", params)
         resp.raise_for_status()
         return resp.json().get("results") or []
     except (httpx.HTTPError, ValueError) as exc:
-        raise SourceError(f"OpenAlex: {exc}") from exc
+        raise source_error("OpenAlex", exc) from exc
 
 
 def _keys(work: dict) -> list[str]:
@@ -76,8 +72,20 @@ async def build_network(paper_ids: list[str]) -> Network:
     if cached := _cache.get(key):
         return cached
     lookups = _filters(ids)
+    # One batch at a time (OpenAlex refuses bursts). A failed batch leaves its papers
+    # out instead of failing the whole map; only a total failure is an error.
+    batches: list[list[dict]] = []
+    errors: list[SourceError] = []
     async with make_client() as client:
-        batches = await asyncio.gather(*(_fetch(client, flt) for flt, _ in lookups))
+        for flt, _ in lookups:
+            try:
+                batches.append(await _fetch(client, flt))
+            except SourceError as exc:
+                errors.append(exc)
+    if errors and not batches:
+        raise errors[0]
+    if errors:
+        log.warning("Citation network incomplete: %d of %d OpenAlex batches failed", len(errors), len(lookups))
 
     known: dict[str, str] = {}  # lookup key -> paper id
     for _, chunk in lookups:
@@ -107,6 +115,13 @@ async def build_network(paper_ids: list[str]) -> Network:
         NetworkLink(source=a, target=b, kind="shared_refs", weight=n)
         for (a, b), n in shared.most_common(MAX_SHARED_LINKS)
     ]
-    result = Network(links=links, resolved=sorted(refs), fetched_at=datetime.now(timezone.utc))
-    _cache.set(key, result)
+    result = Network(
+        links=links,
+        resolved=sorted(refs),
+        incomplete=bool(errors),
+        note=f"Some papers could not be checked: {errors[0]}" if errors else None,
+        fetched_at=datetime.now(timezone.utc),
+    )
+    if not errors:  # don't keep a partial map for a day
+        _cache.set(key, result)
     return result
