@@ -11,6 +11,7 @@ import LibraryPage from './pages/LibraryPage'
 import NetworkPage from './pages/NetworkPage'
 import NotFoundPage from './pages/NotFoundPage'
 import PaperPage from './pages/PaperPage'
+import ReportPage from './pages/ReportPage'
 import ResultsPage from './pages/ResultsPage'
 import SearchPage from './pages/SearchPage'
 
@@ -29,6 +30,7 @@ export const routes: RouteObject[] = [
       { path: 'analytics', element: <AnalyticsPage /> },
       { path: 'network', element: <NetworkPage /> },
       { path: 'assistant', element: <AssistantPage /> },
+      { path: 'report', element: <ReportPage /> },
       { path: 'about', element: <AboutPage /> },
       { path: '*', element: <NotFoundPage /> },
     ],

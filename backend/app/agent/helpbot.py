@@ -20,12 +20,15 @@ PAGES: dict[str, tuple[str, str]] = {
     "/insights": ("Insights", "Cross-field connections, transferable methods and research gaps for a search."),
     "/analytics": ("Analytics", "Charts for a search: papers per year, per field, citations, open access."),
     "/network": ("Network", "Citation map: which papers of a search cite each other or share references."),
+    "/report": ("Report", "A printable report of a search (answer, insights, top papers, references); Save as PDF."),
     "/about": ("About", "How QuillVerge works, its data sources and how each metric is calculated."),
 }
 EXTRA_GUIDE = """- A paper's page (open any result) has: an AI summary, metrics with their source and fetch time,
   citations per year, human and AI reviews, "Explain terms" for readers from another field,
   "Cite" (APA, IEEE, Vancouver, BibTeX) and "Save" to the Library.
 - Data comes from OpenAlex, Semantic Scholar, arXiv and PubMed. AI content is always labelled.
+- Results has "Share" (a link that opens the same results and answer for anyone) and "PDF report".
+- The sun/moon button in the header switches dark mode.
 - Searches, history and the Library stay in this browser; there are no accounts."""
 MAX_LINKS = 3
 

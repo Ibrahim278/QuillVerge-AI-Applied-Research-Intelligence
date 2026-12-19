@@ -13,6 +13,10 @@
   --color-health: #d6336c;
 }
 
+@page {
+  margin: 14mm;
+}
+
 html,
 body,
 #root {

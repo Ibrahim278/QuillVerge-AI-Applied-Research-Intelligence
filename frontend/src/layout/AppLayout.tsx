@@ -19,8 +19,8 @@ const NAV = [
 
 export function AppLayout() {
   return (
-    <div className="flex min-h-screen flex-col bg-gray-50 text-gray-900">
-      <header className="border-b border-gray-200 bg-white">
+    <div className="flex min-h-screen flex-col bg-gray-50 text-gray-900 print:bg-white">
+      <header className="border-b border-gray-200 bg-white print:hidden">
         <nav className="mx-auto flex max-w-6xl items-center gap-4 px-4 py-3 sm:gap-6">
           <NavLink to="/" className="flex shrink-0 items-center gap-2 font-semibold whitespace-nowrap text-brand-900">
             <Logo className="h-7 w-7" />
@@ -51,7 +51,7 @@ export function AppLayout() {
       <main className="w-full flex-1">
         <Outlet />
       </main>
-      <footer className="border-t border-gray-200 py-4 text-center text-xs text-gray-500">
+      <footer className="border-t border-gray-200 py-4 text-center text-xs text-gray-500 print:hidden">
         QuillVerge AI: Applied Research Intelligence. Where research fields converge.
       </footer>
       <ChatWidget />

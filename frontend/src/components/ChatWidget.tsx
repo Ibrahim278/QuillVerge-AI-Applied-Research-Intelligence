@@ -11,7 +11,7 @@ import { CitationList, CitedText } from './CitedText'
 
 const MAX_PAPERS = 8
 /** Pages that show a search, so a link keeps the current one. */
-const SEARCH_PAGES = new Set(['/results', '/insights', '/analytics', '/network'])
+const SEARCH_PAGES = new Set(['/results', '/insights', '/analytics', '/network', '/report'])
 
 interface Turn {
   role: 'user' | 'assistant'

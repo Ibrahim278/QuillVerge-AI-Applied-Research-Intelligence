@@ -21,6 +21,16 @@ import {
 } from './client'
 import { getAnswer, getEntry, getInsights, historyKey, saveAnswer, saveInsights, saveSearch } from './history'
 
+/** Papers the AI answer reads: the top results by relevance that have an abstract. */
+export const ANSWER_PAPERS = 8
+export function answerPaperIds(results: SearchResult[]): string[] {
+  return [...results]
+    .sort((a, b) => b.score - a.score) // same papers whatever the chosen sort
+    .filter((r) => r.paper.abstract)
+    .slice(0, ANSWER_PAPERS)
+    .map((r) => r.paper.id)
+}
+
 export function useHealth() {
   return useQuery({ queryKey: ['health'], queryFn: getHealth, retry: false })
 }
