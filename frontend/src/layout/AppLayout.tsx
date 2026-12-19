@@ -23,7 +23,7 @@ export function AppLayout() {
       <header className="border-b border-gray-200 bg-white print:hidden">
         <nav className="mx-auto flex max-w-6xl items-center gap-4 px-4 py-3 sm:gap-6">
           <NavLink to="/" className="flex shrink-0 items-center gap-2 font-semibold whitespace-nowrap text-brand-900">
-            <Logo className="h-7 w-7" />
+            <Logo className="h-8 w-8" />
             <span className="hidden sm:inline">QuillVerge AI</span>
           </NavLink>
           <ul className="flex min-w-0 gap-4 overflow-x-auto text-sm whitespace-nowrap">

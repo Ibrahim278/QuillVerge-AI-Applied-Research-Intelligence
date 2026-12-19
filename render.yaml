@@ -29,3 +29,5 @@ services:
         sync: false
       - key: NCBI_API_KEY
         sync: false
+      - key: IEEE_XPLORE_API_KEY
+        sync: false

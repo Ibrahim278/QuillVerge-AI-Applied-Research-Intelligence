@@ -4,6 +4,7 @@ import { answerPaperIds as topIds, useSearch, useSharedSearch } from '../api/hoo
 import { pagePath, readSearchParams, SORTS } from '../api/searchParams'
 import { AiAnswerPanel } from '../components/AiAnswerPanel'
 import { DisciplineBadge } from '../components/DisciplineBadge'
+import { ExternalSearchLinks } from '../components/ExternalSearchLinks'
 import { DisciplinePicker } from '../components/DisciplinePicker'
 import { ExpansionTerms } from '../components/ExpansionTerms'
 import { PaperCard } from '../components/PaperCard'
@@ -159,6 +160,7 @@ export default function ResultsPage() {
               <div className="space-y-1">
                 <SourceStatusBar sources={data.sources} tookMs={data.took_ms} />
                 <TimeSavedBadge response={data} />
+                <ExternalSearchLinks query={search.q} />
                 <p className="text-xs text-gray-500">
                   {isFetching ? (
                     'Searching again…'
@@ -174,7 +176,7 @@ export default function ResultsPage() {
                 </p>
               </div>
             ) : (
-              <span className="text-xs text-gray-500">Searching OpenAlex, Semantic Scholar, arXiv and PubMed…</span>
+              <span className="text-xs text-gray-500">Searching the research databases…</span>
             )}
             <div className="inline-flex rounded-md border border-gray-300 bg-white text-sm" role="group" aria-label="View">
               <button
@@ -199,7 +201,7 @@ export default function ResultsPage() {
           {share.waiting && <p className="mt-10 text-center text-gray-500">Opening the shared search…</p>}
           {isPending && !share.waiting && (
             <div className="mt-10">
-              <p className="text-center text-gray-500">Searching four sources…</p>
+              <p className="text-center text-gray-500">Searching the research databases…</p>
               <SlowHint />
             </div>
           )}

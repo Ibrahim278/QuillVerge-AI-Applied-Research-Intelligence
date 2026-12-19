@@ -696,3 +696,16 @@ test('report page lists the answer, top papers with sources and references, read
   expect(print).toHaveBeenCalled()
   print.mockRestore()
 })
+
+test('results link to Google Scholar and ResearchGate instead of querying them', async () => {
+  saveSearch({ q: 'bridge sensors', limit: 60 }, response)
+  renderAt('/results?q=bridge%20sensors')
+  expect(await screen.findByRole('link', { name: 'Google Scholar ↗' })).toHaveAttribute(
+    'href',
+    'https://scholar.google.com/scholar?q=bridge%20sensors',
+  )
+  expect(screen.getByRole('link', { name: 'ResearchGate ↗' })).toHaveAttribute(
+    'href',
+    'https://www.researchgate.net/search/publication?q=bridge%20sensors',
+  )
+})
