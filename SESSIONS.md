@@ -15,6 +15,17 @@ A running record of the work sessions on QuillVerge AI: what was decided, what c
 
 ---
 
+## Session 16: Theme that matches the logo (2026-12-19)
+
+**Goal:** Ibrahim asked for a theme that matches the new logo.
+**Decisions:**
+- Brand colours now come from the logo: deep navy `#0a2540`, cyan-blue `#0b6fa4` for buttons and links, light cyan `#7dd8f5` for highlights on navy, and the logo's gold `#f5b83d` as a small accent (the "AI" in the landing title and a thin line under the header). The old indigo is gone.
+- The header is navy in both light and dark mode, so the logo sits on the same colour as its own background.
+- Dark mode greys are tinted navy instead of neutral grey.
+- Text contrast checked: white on the button blue is 5.5:1, link blue on white 5.5:1, cyan on dark surfaces about 10:1.
+- Discipline colours and the violet "AI-generated" labels are unchanged, because they carry meaning.
+**Changes:** PR 40.
+
 ## Session 15: Official logo, more sources and README update (2026-12-19)
 
 **Goal:** Ibrahim sent a logo to use as the official one, asked to add ResearchGate, IEEE Xplore and Google Scholar as sources, to document every source in the README, and to update the README screenshots.

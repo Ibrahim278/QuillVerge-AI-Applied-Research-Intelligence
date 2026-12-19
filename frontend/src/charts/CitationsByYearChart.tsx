@@ -1,7 +1,7 @@
 import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
 import type { YearCount } from '../types'
 
-const BRAND_600 = '#3b5bdb' // SVG fill attributes cannot read CSS variables
+const BRAND_600 = '#0b6fa4' // SVG fill attributes cannot read CSS variables
 
 /** Add zero rows for missing years so the time axis has no gaps. */
 function fillYears(data: YearCount[]): YearCount[] {

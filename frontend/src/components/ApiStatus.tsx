@@ -8,7 +8,7 @@ export function ApiStatus() {
       ? ['bg-red-500', 'API offline']
       : ['bg-green-500', `API ${data.version}`]
   return (
-    <span className="inline-flex items-center gap-2 text-xs text-gray-500">
+    <span className="inline-flex items-center gap-2 text-xs text-slate-300">
       <span className={`h-2 w-2 rounded-full ${dot}`} aria-hidden="true" />
       {label}
     </span>

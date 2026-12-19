@@ -65,7 +65,7 @@ export default function LandingPage() {
         <div className="mx-auto max-w-3xl">
           <Logo large className="mx-auto h-28 w-28 drop-shadow-lg sm:h-36 sm:w-36" />
           <h1 className="mt-6 text-6xl font-bold tracking-tight sm:text-7xl md:text-8xl">
-            QuillVerge <span className="text-brand-50/80">AI</span>
+            QuillVerge <span className="text-brand-accent">AI</span>
           </h1>
           <p className="mt-3 text-sm font-medium tracking-widest text-brand-50/80 uppercase sm:text-base">
             Applied Research Intelligence

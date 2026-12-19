@@ -20,9 +20,9 @@ const NAV = [
 export function AppLayout() {
   return (
     <div className="flex min-h-screen flex-col bg-gray-50 text-gray-900 print:bg-white">
-      <header className="border-b border-gray-200 bg-white print:hidden">
+      <header className="border-b border-brand-accent/40 bg-brand-900 print:hidden">
         <nav className="mx-auto flex max-w-6xl items-center gap-4 px-4 py-3 sm:gap-6">
-          <NavLink to="/" className="flex shrink-0 items-center gap-2 font-semibold whitespace-nowrap text-brand-900">
+          <NavLink to="/" className="flex shrink-0 items-center gap-2 font-semibold whitespace-nowrap text-white">
             <Logo className="h-8 w-8" />
             <span className="hidden sm:inline">QuillVerge AI</span>
           </NavLink>
@@ -32,7 +32,7 @@ export function AppLayout() {
                 <NavLink
                   to={to}
                   className={({ isActive }) =>
-                    isActive ? 'font-medium text-brand-700' : 'text-gray-600 hover:text-gray-900'
+                    isActive ? 'font-medium text-brand-300' : 'text-slate-300 hover:text-white'
                   }
                 >
                   {label}
