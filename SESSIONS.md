@@ -15,6 +15,17 @@ A running record of the work sessions on QuillVerge AI: what was decided, what c
 
 ---
 
+## Session 15: Official logo, more sources and README update (2026-12-19)
+
+**Goal:** Ibrahim sent a logo to use as the official one, asked to add ResearchGate, IEEE Xplore and Google Scholar as sources, to document every source in the README, and to update the README screenshots.
+**Decisions:**
+- Logo: Ibrahim's image (a research paper inside a hexagon of connected nodes) is now the logo everywhere: header, landing hero, report, favicon, app icons and README. Its grey background was removed so it sits on light and dark pages. It still reads as a hexagon at 32 px, so it replaced the old pen-nib favicon too.
+- IEEE Xplore: new connector on the official Metadata API. It needs a free key (`IEEE_XPLORE_API_KEY`); without one it is left out instead of showing as failed, and the About page says whether it is on. Records without a DOI are skipped (rule 1). Its citation counts are shown as IEEE's own, never mixed.
+- Google Scholar and ResearchGate: no public API and their terms forbid automated searching, so they are not queried (rule 4). Results show "Also search on Google Scholar / ResearchGate" links, and each paper has "Find it on" links.
+- README has a new Data sources section with every source, what it is used for and how to get access.
+**Changes:** PR 38 (logo, IEEE Xplore, links, docs); README screenshots to follow.
+**Open questions / next steps:** Ibrahim to request a free IEEE Xplore key at developer.ieee.org and add it on Render as `IEEE_XPLORE_API_KEY`.
+
 ## Session 14: Extras, chatbot and a bigger name (2026-12-19)
 
 **Goal:** Ibrahim asked for the suggested extras (shareable links, dark mode, PDF report), a chatbot, and a much larger software name on the landing page. Ibrahim chose to let Claude merge each PR once its tests pass.
