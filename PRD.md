@@ -120,6 +120,7 @@ Research, however, is split up by discipline. Each field has its own journals, d
 | F24 | **Session history** | Keep the user's recent queries and results. Built: the last 25 searches, with results and AI answers, are saved in the browser and reopen without searching again. | Could |
 | F25 | **Research time saved estimate** | Show a rough estimate of manual search time saved per query (used in evaluation). Built: on Results, with its assumptions and source shown. | Could |
 | F26 | **Site-wide chatbot** | A chat window on every page that explains how to use QuillVerge and answers questions about the current search from its top papers, with citations. Suggests a search instead of answering from memory. Built. | Could |
+| F27 | **Shareable search links** | A Share button on Results makes a link that opens the same results and AI answer for anyone. Built. | Could |
 
 ## 7. Non-functional requirements
 

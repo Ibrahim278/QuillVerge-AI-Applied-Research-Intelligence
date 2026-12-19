@@ -16,6 +16,7 @@ import type {
   ReviewSummary,
   SearchResponse,
   SearchResult,
+  SharedSearch,
   SortBy,
   TermTranslation,
 } from '../types'
@@ -93,6 +94,38 @@ export function searchQueryString(p: SearchParams): string {
   if (p.min_citations) qs.set('min_citations', String(p.min_citations))
   if (p.limit) qs.set('limit', String(p.limit))
   return qs.toString()
+}
+
+/** Save this search on the server (it reruns or reuses it there) and get a short share id. */
+export const createShare = (p: SearchParams, answerPaperIds: string[]): Promise<SharedSearch> =>
+  apiPost<SharedSearch>('/shares', {
+    params: {
+      q: p.q,
+      disciplines: p.disciplines ?? [],
+      sort: p.sort ?? 'relevance',
+      year_from: p.year_from ?? null,
+      year_to: p.year_to ?? null,
+      open_access: p.open_access ?? null,
+      min_citations: p.min_citations ?? null,
+      limit: p.limit ?? 60,
+    },
+    answer_paper_ids: answerPaperIds,
+  })
+
+export const getShare = (id: string): Promise<SharedSearch> => apiGet<SharedSearch>(`/shares/${encodeURIComponent(id)}`)
+
+/** The search a share was made from, in the browser's terms. */
+export function shareSearchParams(s: SharedSearch['params']): SearchParams {
+  return {
+    q: s.q,
+    disciplines: s.disciplines,
+    sort: s.sort,
+    year_from: s.year_from ?? undefined,
+    year_to: s.year_to ?? undefined,
+    open_access: s.open_access || undefined,
+    min_citations: s.min_citations ?? undefined,
+    limit: s.limit,
+  }
 }
 
 export const searchPapers = (p: SearchParams): Promise<SearchResponse> =>

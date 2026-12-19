@@ -624,3 +624,45 @@ test('chatbot on every page helps with the app and the current search', async ()
   expect(body.paper_ids).toEqual([bridge.paper.id, fracture.paper.id])
   expect(body.messages).toEqual([{ role: 'user', content: 'What do they use?' }])
 })
+
+test('a shared link opens the exact saved search without searching again', async () => {
+  const shared = {
+    id: 'abc123',
+    params: { q: 'bridge sensors', disciplines: [], sort: 'relevance', year_from: null, year_to: null, open_access: null, min_citations: null, limit: 60 },
+    response: twoFields,
+    answer: null,
+    answer_paper_ids: [],
+    created_at: '2026-12-19T20:00:00Z',
+  }
+  const { fetchMock } = renderAt('/results?q=bridge%20sensors&s=abc123', (url) =>
+    url.endsWith('/shares/abc123') ? json(shared) : json({}, 404),
+  )
+  expect(await screen.findByText(/Shared search, saved/)).toBeInTheDocument()
+  expect(await screen.findByRole('link', { name: fracture.paper.title })).toBeInTheDocument()
+  expect(fetchMock.mock.calls.some((c) => String(c[0]).includes('/search?'))).toBe(false)
+})
+
+test('an expired shared link runs the search instead', async () => {
+  const { fetchMock } = renderAt('/results?q=bridge%20sensors&s=gone', (url) =>
+    url.includes('/shares/') ? json({ detail: 'expired' }, 404) : url.includes('/search?') ? json(response) : json({}, 404),
+  )
+  expect(await screen.findByText(/This shared link has expired/)).toBeInTheDocument()
+  expect((await screen.findAllByRole('link', { name: bridge.paper.title })).length).toBeGreaterThan(0)
+  expect(fetchMock.mock.calls.some((c) => String(c[0]).includes('/search?'))).toBe(true)
+})
+
+test('share button makes a link with the share id', async () => {
+  saveSearch({ q: 'bridge sensors', limit: 60 }, response)
+  const writeText = vi.fn(() => Promise.resolve())
+  Object.defineProperty(navigator, 'clipboard', { value: { writeText }, configurable: true })
+  const { fetchMock } = renderAt('/results?q=bridge%20sensors', (url) =>
+    url.endsWith('/shares') ? json({ id: 'xyz789' }) : json({}, 404),
+  )
+  fireEvent.click(await screen.findByRole('button', { name: 'Share' }))
+  const link = await screen.findByLabelText('Share link')
+  expect(link).toHaveValue(`${window.location.origin}/results?q=bridge%20sensors&s=xyz789`)
+  expect(writeText).toHaveBeenCalledWith(`${window.location.origin}/results?q=bridge%20sensors&s=xyz789`)
+  expect(await screen.findByText('Link copied.')).toBeInTheDocument()
+  const post = fetchMock.mock.calls.find((c) => String(c[0]).endsWith('/shares'))
+  expect(JSON.parse(String(post?.[1]?.body)).params.q).toBe('bridge sensors')
+})

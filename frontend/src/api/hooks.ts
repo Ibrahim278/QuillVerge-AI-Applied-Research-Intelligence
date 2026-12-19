@@ -3,6 +3,7 @@ import type { Discipline, ReviewIn, SearchResult } from '../types'
 import {
   ApiError,
   getAiReview,
+  getShare,
   getHealth,
   getPaper,
   getPublicReviews,
@@ -15,9 +16,10 @@ import {
   postNetwork,
   postReview,
   searchPapers,
+  shareSearchParams,
   type SearchParams,
 } from './client'
-import { getAnswer, getEntry, getInsights, saveAnswer, saveInsights, saveSearch } from './history'
+import { getAnswer, getEntry, getInsights, historyKey, saveAnswer, saveInsights, saveSearch } from './history'
 
 export function useHealth() {
   return useQuery({ queryKey: ['health'], queryFn: getHealth, retry: false })
@@ -27,7 +29,7 @@ export function useHealth() {
  * Search results. A search already in the history opens from the saved copy without
  * calling the backend; `refetch()` runs it again and saves the new results.
  */
-export function useSearch(params: SearchParams) {
+export function useSearch(params: SearchParams, enabled = true) {
   return useQuery({
     queryKey: ['search', params],
     queryFn: async () => {
@@ -35,7 +37,7 @@ export function useSearch(params: SearchParams) {
       saveSearch(params, response)
       return response
     },
-    enabled: params.q.trim().length >= 2,
+    enabled: enabled && params.q.trim().length >= 2,
     initialData: () => getEntry(params)?.response,
     initialDataUpdatedAt: () => {
       const saved = getEntry(params)
@@ -44,6 +46,32 @@ export function useSearch(params: SearchParams) {
     staleTime: Infinity,
     placeholderData: keepPreviousData,
   })
+}
+
+/**
+ * Open a shared search link (`?s=<id>`). If this browser doesn't have the search yet,
+ * the shared copy is loaded into the history, so the page shows exactly what was shared.
+ * `waiting` is true until then; an expired share falls back to running the search.
+ */
+export function useSharedSearch(shareId: string | null, params: SearchParams) {
+  const queryClient = useQueryClient()
+  const needed = !!shareId && params.q.trim().length >= 2 && !getEntry(params)
+  const share = useQuery({
+    queryKey: ['share', shareId],
+    queryFn: async () => {
+      const shared = await getShare(shareId!)
+      if (historyKey(shareSearchParams(shared.params)) === historyKey(params)) {
+        saveSearch(params, shared.response, new Date(shared.created_at))
+        if (shared.answer) saveAnswer(params.q, shared.answer_paper_ids, shared.answer)
+        queryClient.setQueryData(['search', params], shared.response, { updatedAt: Date.parse(shared.created_at) })
+      }
+      return shared
+    },
+    enabled: needed,
+    retry: false,
+    staleTime: Infinity,
+  })
+  return { waiting: needed && share.isPending, shared: share.data, expired: share.isError }
 }
 
 export function usePaper(id: string) {
