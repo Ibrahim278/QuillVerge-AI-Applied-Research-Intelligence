@@ -51,12 +51,23 @@ export default function NetworkPage() {
       )}
       {network.isError && (
         <p className="mt-10 rounded-lg border border-red-200 bg-red-50 p-4 text-red-700">
-          Could not load citation links: {network.error.message}
+          {network.error.message}{' '}
+          <button type="button" onClick={() => void network.refetch()} className="font-medium underline">
+            Try again
+          </button>
         </p>
       )}
 
       {results.data && data && (
         <div className="mt-6">
+          {data.incomplete && (
+            <p role="status" className="mb-3 rounded-lg border border-amber-200 bg-amber-50 p-3 text-sm text-amber-800">
+              This map may be missing links. {data.note}{' '}
+              <button type="button" onClick={() => void network.refetch()} className="font-medium underline">
+                Try again
+              </button>
+            </p>
+          )}
           <ChartCard
             title={`${cites} citation ${cites === 1 ? 'link' : 'links'} and ${shared} shared-reference ${shared === 1 ? 'link' : 'links'} among ${ids.length} papers`}
             exportName="citation-network"

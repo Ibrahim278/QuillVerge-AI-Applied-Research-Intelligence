@@ -11,7 +11,7 @@ import httpx
 from app.core.config import get_settings
 from app.schemas import Author, Discipline, Paper, Source
 from app.sources import disciplines
-from app.sources.base import RateLimiter, SearchHit, SourceError, clean_text, normalize_doi, paper_id
+from app.sources.base import RateLimiter, SearchHit, SourceError, clean_text, normalize_doi, paper_id, source_error
 
 BASE_URL = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils"
 _limiter = RateLimiter(0.35)
@@ -39,7 +39,7 @@ def parse_articles(xml_text: str) -> list[SearchHit]:
     try:
         root = ET.fromstring(xml_text)
     except ET.ParseError as exc:
-        raise SourceError(f"PubMed: bad XML ({exc})") from exc
+        raise source_error("PubMed", exc) from exc
     hits: list[SearchHit] = []
     for article in root.findall("PubmedArticle"):
         pmid = article.findtext("MedlineCitation/PMID")
@@ -104,7 +104,7 @@ class PubMedConnector:
             )
             resp.raise_for_status()
         except httpx.HTTPError as exc:
-            raise SourceError(f"PubMed: {exc}") from exc
+            raise source_error("PubMed", exc) from exc
         hits = parse_articles(resp.text)
         return hits[0] if hits else None
 
@@ -127,7 +127,7 @@ class PubMedConnector:
             )
             resp.raise_for_status()
         except (httpx.HTTPError, ValueError) as exc:
-            raise SourceError(f"PubMed: {exc}") from exc
+            raise source_error("PubMed", exc) from exc
         hits = parse_articles(resp.text)
         order = {pmid: i for i, pmid in enumerate(ids)}  # keep PubMed's relevance order
         return sorted(hits, key=lambda h: order.get(h.paper.pubmed_id or "", len(order)))

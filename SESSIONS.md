@@ -15,6 +15,17 @@ A running record of the work sessions on QuillVerge AI: what was decided, what c
 
 ---
 
+## Session 13: Fix the citation network rate limit (2026-12-19)
+
+**Goal:** The live Network page failed with OpenAlex "429 Too Many Requests". The error text showed the full request URL, including our contact e-mail.
+**Decisions:**
+- Every OpenAlex call (search, paper lookup, citation network) now goes through one helper in `app/sources/openalex.py`. It spaces calls at least 0.15 s apart and retries a 429 or 5xx up to 3 times, waiting for `Retry-After` (at most 5 s). It does not retry a 429 caused by the daily budget, because that only resets at midnight UTC.
+- The citation network fetches its batches one at a time instead of all at once. If some batches fail, the map is drawn from the rest, marked incomplete with a plain note and a "Try again" button, and not cached. It fails only if every batch fails.
+- Source errors shown to users never include URLs, keys or e-mail addresses. They say what happened in plain words ("OpenAlex is busy right now"), and the full error goes to the server log. This applies to all four sources.
+- New optional setting `OPENALEX_API_KEY` (free from OpenAlex, 10 times the keyless daily budget). Render shares IP addresses between many apps, so the keyless budget can run out early. Recommended for the live backend.
+**Changes:** one PR (this session).
+**Open questions / next steps:** add a free `OPENALEX_API_KEY` on Render, then retry the Network page on the live site.
+
 ## Session 12: Seven new features (2026-12-19)
 
 **Goal:** Ibrahim asked to build all seven suggested features tonight, one PR each: citation export, term translation, Library, Compare, citation network, research assistant chat and a time-saved estimate.

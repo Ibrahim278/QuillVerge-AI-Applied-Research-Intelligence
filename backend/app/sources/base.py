@@ -1,6 +1,7 @@
 """Shared pieces for source connectors."""
 
 import asyncio
+import logging
 import re
 import time
 from dataclasses import dataclass
@@ -30,7 +31,41 @@ class SourceConnector(Protocol):
 
 
 class SourceError(Exception):
-    """A source failed or returned something we could not read."""
+    """A source failed or returned something we could not read.
+
+    The message is shown to users, so it never carries a URL (URLs can hold our
+    contact e-mail or API keys). The full error goes to the server log instead.
+    """
+
+
+log = logging.getLogger(__name__)
+
+
+def _limit_reason(resp: httpx.Response) -> str | None:
+    try:
+        body = resp.json()
+    except ValueError:
+        return None
+    return body.get("reason") if isinstance(body, dict) else None
+
+
+def source_error(source: str, exc: Exception) -> SourceError:
+    """A user-safe SourceError for `exc`. Logs the full details server-side."""
+    log.warning("%s request failed: %s", source, exc)
+    if isinstance(exc, httpx.HTTPStatusError):
+        code = exc.response.status_code
+        if code == 429:
+            if _limit_reason(exc.response) == "daily_budget":
+                return SourceError(f"{source} has hit its daily request limit. It resets at midnight UTC.")
+            return SourceError(f"{source} is busy right now (too many requests). Try again in a minute.")
+        if code >= 500:
+            return SourceError(f"{source} is having problems right now (HTTP {code}).")
+        return SourceError(f"{source} refused the request (HTTP {code}).")
+    if isinstance(exc, httpx.TimeoutException):
+        return SourceError(f"{source} took too long to answer.")
+    if isinstance(exc, httpx.HTTPError):
+        return SourceError(f"Could not reach {source}.")
+    return SourceError(f"{source} sent a reply we could not read.")
 
 
 def make_client() -> httpx.AsyncClient:

@@ -7,7 +7,7 @@ import httpx
 
 from app.schemas import Author, Paper, Source
 from app.sources import disciplines
-from app.sources.base import RateLimiter, SearchHit, SourceError, clean_text, normalize_doi, paper_id
+from app.sources.base import RateLimiter, SearchHit, SourceError, clean_text, normalize_doi, paper_id, source_error
 
 BASE_URL = "https://export.arxiv.org/api/query"
 NS = {"a": "http://www.w3.org/2005/Atom", "arxiv": "http://arxiv.org/schemas/atom"}
@@ -32,7 +32,7 @@ def parse_feed(xml_text: str) -> list[SearchHit]:
     try:
         root = ET.fromstring(xml_text)
     except ET.ParseError as exc:
-        raise SourceError(f"arXiv: bad XML ({exc})") from exc
+        raise source_error("arXiv", exc) from exc
     hits: list[SearchHit] = []
     for entry in root.findall("a:entry", NS):
         raw_id = entry.findtext("a:id", default="", namespaces=NS)
@@ -100,5 +100,5 @@ class ArxivConnector:
             resp = await client.get(BASE_URL, params=params)
             resp.raise_for_status()
         except httpx.HTTPError as exc:
-            raise SourceError(f"arXiv: {exc}") from exc
+            raise source_error("arXiv", exc) from exc
         return parse_feed(resp.text)

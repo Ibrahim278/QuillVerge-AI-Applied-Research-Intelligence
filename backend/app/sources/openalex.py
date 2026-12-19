@@ -1,5 +1,11 @@
-"""OpenAlex connector (https://docs.openalex.org). Free, no key; `mailto` joins the polite pool."""
+"""OpenAlex connector (https://docs.openalex.org).
 
+Works without a key, but keyless calls share a small daily budget per IP address,
+which is easy to use up on a shared host such as Render. Set OPENALEX_API_KEY (free)
+for a 10x larger budget.
+"""
+
+import asyncio
 from datetime import datetime, timezone
 from typing import Any
 
@@ -8,9 +14,63 @@ import httpx
 from app.core.config import get_settings
 from app.schemas import Author, Paper, PaperMetrics, Source, YearCount
 from app.sources import disciplines
-from app.sources.base import SearchHit, SourceError, clean_text, normalize_doi, paper_id
+from app.sources.base import RateLimiter, SearchHit, clean_text, log, normalize_doi, paper_id, source_error
 
 BASE_URL = "https://api.openalex.org"
+# OpenAlex allows 10 requests/s without a key. Space our calls so parallel searches,
+# lookups and the citation network never burst past it.
+_limiter = RateLimiter(0.15)
+MAX_RETRIES = 3
+MAX_RETRY_WAIT = 5.0  # seconds; longer Retry-After values are not worth the user's wait
+
+
+def auth_params() -> dict[str, str]:
+    """`api_key` and `mailto` from settings. Never put these in user-facing text."""
+    settings = get_settings()
+    params: dict[str, str] = {}
+    if settings.openalex_api_key:
+        params["api_key"] = settings.openalex_api_key
+    if settings.openalex_email:
+        params["mailto"] = settings.openalex_email
+    return params
+
+
+def _retry_wait(resp: httpx.Response, attempt: int) -> float | None:
+    """Seconds to wait before retrying a 429/5xx, or None if a retry cannot help."""
+    if resp.status_code == 429:
+        try:
+            reason = resp.json().get("reason")
+        except ValueError:
+            reason = None
+        if reason == "daily_budget":  # resets at midnight UTC
+            return None
+        try:
+            wait = float(resp.headers.get("Retry-After", ""))
+        except ValueError:
+            wait = 1.0 * 2**attempt
+        return min(max(wait, 0.0), MAX_RETRY_WAIT)
+    if resp.status_code >= 500:
+        return min(1.0 * 2**attempt, MAX_RETRY_WAIT)
+    return None
+
+
+async def request(client: httpx.AsyncClient, path: str, params: dict[str, Any]) -> httpx.Response:
+    """GET an OpenAlex path, rate limited, retrying 429 and 5xx answers with backoff.
+
+    Returns the last response; the caller decides what a 404 or error status means.
+    """
+    params = {**params, **auth_params()}
+    for attempt in range(MAX_RETRIES + 1):
+        await _limiter.wait()
+        resp = await client.get(f"{BASE_URL}{path}", params=params)
+        if resp.status_code < 429 or attempt == MAX_RETRIES:
+            return resp
+        wait = _retry_wait(resp, attempt)
+        if wait is None:
+            return resp
+        log.info("OpenAlex answered HTTP %s; retrying in %.1f s", resp.status_code, wait)
+        await asyncio.sleep(wait)
+    return resp
 SELECT = ",".join(
     [
         "id", "doi", "display_name", "publication_year", "authorships", "primary_location",
@@ -95,30 +155,23 @@ class OpenAlexConnector:
 
     async def search(self, client: httpx.AsyncClient, query: str, limit: int) -> list[SearchHit]:
         params: dict[str, str | int] = {"search": query, "per_page": min(limit, 200), "select": SELECT}
-        email = get_settings().openalex_email
-        if email:
-            params["mailto"] = email
         try:
-            resp = await client.get(f"{BASE_URL}/works", params=params)
+            resp = await request(client, "/works", params)
             resp.raise_for_status()
             data = resp.json()
         except (httpx.HTTPError, ValueError) as exc:
-            raise SourceError(f"OpenAlex: {exc}") from exc
+            raise source_error("OpenAlex", exc) from exc
         fetched_at = datetime.now(timezone.utc)
         return [parse_work(w, fetched_at) for w in data.get("results") or [] if w.get("display_name")]
 
     async def get(self, client: httpx.AsyncClient, key: str) -> SearchHit | None:
         """One work by OpenAlex id ('W123'), 'doi:10.x/y' or 'pmid:123'. None if not found."""
-        params: dict[str, str] = {"select": SELECT}
-        email = get_settings().openalex_email
-        if email:
-            params["mailto"] = email
         try:
-            resp = await client.get(f"{BASE_URL}/works/{key}", params=params)
+            resp = await request(client, f"/works/{key}", {"select": SELECT})
             if resp.status_code == 404:
                 return None
             resp.raise_for_status()
             work = resp.json()
         except (httpx.HTTPError, ValueError) as exc:
-            raise SourceError(f"OpenAlex: {exc}") from exc
+            raise source_error("OpenAlex", exc) from exc
         return parse_work(work, datetime.now(timezone.utc))

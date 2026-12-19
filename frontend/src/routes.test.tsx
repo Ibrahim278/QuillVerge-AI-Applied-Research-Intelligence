@@ -514,6 +514,8 @@ test('network page draws the papers and their OpenAlex links', async () => {
       ? json({
           links: [{ source: fracture.paper.id, target: bridge.paper.id, kind: 'cites', weight: 1 }],
           resolved: [bridge.paper.id, fracture.paper.id],
+          incomplete: false,
+          note: null,
           source: 'openalex',
           fetched_at: '2026-12-19T21:00:00Z',
         })
@@ -524,6 +526,28 @@ test('network page draws the papers and their OpenAlex links', async () => {
   expect(screen.getByText(/OpenAlex knew 2 of the 2 papers/)).toBeInTheDocument()
   const post = fetchMock.mock.calls.find((c) => String(c[0]).endsWith('/network'))
   expect(JSON.parse(String(post?.[1]?.body)).paper_ids).toEqual([bridge.paper.id, fracture.paper.id])
+})
+
+test('network page explains a partial map and a failed one without raw errors', async () => {
+  saveSearch({ q: 'bridge sensors', limit: 60 }, twoFields)
+  let n = 0
+  renderAt('/network?q=bridge%20sensors', (url) => {
+    if (!url.endsWith('/network')) return json({}, 404)
+    n += 1
+    return n === 1
+      ? json({ detail: 'Could not load citation links. OpenAlex is busy right now (too many requests). Try again in a minute.' }, 503)
+      : json({
+          links: [],
+          resolved: [bridge.paper.id],
+          incomplete: true,
+          note: 'Some papers could not be checked: OpenAlex is busy right now (too many requests). Try again in a minute.',
+          source: 'openalex',
+          fetched_at: '2026-12-19T21:00:00Z',
+        })
+  })
+  expect(await screen.findByText(/OpenAlex is busy right now/)).toBeInTheDocument()
+  fireEvent.click(screen.getByRole('button', { name: 'Try again' }))
+  expect(await screen.findByText(/This map may be missing links/)).toBeInTheDocument()
 })
 
 test('assistant chats about a search with history and citations', async () => {

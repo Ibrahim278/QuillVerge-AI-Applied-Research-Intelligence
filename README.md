@@ -211,7 +211,8 @@ Environment variables (one `.env` at the repo root serves both apps):
 ```env
 ANTHROPIC_API_KEY=your_anthropic_api_key   # Claude Opus 5.5 for query expansion, answers, summaries and AI reviews
 SEMANTIC_SCHOLAR_API_KEY=recommended   # without it, Semantic Scholar rate-limits most searches
-OPENALEX_EMAIL=optional  # joins the faster "polite pool" of OpenAlex and Crossref
+OPENALEX_EMAIL=optional  # contact address sent to OpenAlex and Crossref (polite pool)
+OPENALEX_API_KEY=optional  # free OpenAlex key: 10x the keyless daily budget
 IEEE_XPLORE_API_KEY=optional
 NCBI_API_KEY=optional   # PubMed
 VITE_API_URL=http://localhost:8000   # where the frontend finds the backend
@@ -234,7 +235,7 @@ QuillVerge is live:
 
 **How it deploys.** Both hosts watch `main` on GitHub. Merging a pull request redeploys both: Render rebuilds the backend from [`render.yaml`](render.yaml) (root `backend`, Python, free plan) and Vercel rebuilds the frontend from `frontend/` using [`frontend/vercel.json`](frontend/vercel.json). Nothing needs to be run by hand.
 
-**Settings.** On Render: `ANTHROPIC_API_KEY`, `CORS_ORIGINS` (the Vercel URL), and optionally `SEMANTIC_SCHOLAR_API_KEY`, `OPENALEX_EMAIL`, `NCBI_API_KEY` and `CORS_ORIGIN_REGEX` for Vercel preview builds. On Vercel: `VITE_API_URL` (the Render URL, no trailing slash).
+**Settings.** On Render: `ANTHROPIC_API_KEY`, `CORS_ORIGINS` (the Vercel URL), and optionally `SEMANTIC_SCHOLAR_API_KEY`, `OPENALEX_EMAIL`, `OPENALEX_API_KEY` (recommended: Render shares IP addresses, so the keyless OpenAlex budget runs out), `NCBI_API_KEY` and `CORS_ORIGIN_REGEX` for Vercel preview builds. On Vercel: `VITE_API_URL` (the Render URL, no trailing slash).
 
 **What to expect on the free tiers**
 

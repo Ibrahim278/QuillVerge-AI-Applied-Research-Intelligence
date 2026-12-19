@@ -39,6 +39,7 @@ class Settings(BaseSettings):
     # Data sources.
     semantic_scholar_api_key: str | None = None
     openalex_email: str | None = None
+    openalex_api_key: str | None = None  # free; 10x the keyless daily budget
     ncbi_api_key: str | None = None
     ieee_xplore_api_key: str | None = None
 
