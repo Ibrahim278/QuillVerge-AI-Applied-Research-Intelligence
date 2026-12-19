@@ -94,3 +94,17 @@ export interface ChatReply extends AIContent {
   citations: Citation[]
   covered: boolean
 }
+
+export interface HelpLink {
+  path: string
+  label: string
+}
+
+/** One turn of the site-wide chatbot. [n] markers match `citations`. */
+export interface HelpReply extends AIContent {
+  text: string
+  citations: Citation[]
+  links: HelpLink[]
+  /** A search the bot suggests running, or null. */
+  search: string | null
+}

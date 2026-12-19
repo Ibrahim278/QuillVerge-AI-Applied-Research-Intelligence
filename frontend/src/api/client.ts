@@ -5,6 +5,7 @@ import type {
   Answer,
   ChatMessage,
   ChatReply,
+  HelpReply,
   Comparison,
   Insights,
   Network,
@@ -136,6 +137,15 @@ export const postCompare = (paperIds: string[]): Promise<Comparison> =>
 
 export const postNetwork = (paperIds: string[]): Promise<Network> =>
   apiPost<Network>('/network', { paper_ids: paperIds })
+
+export interface HelpContext {
+  page: string
+  search?: string
+  paperIds: string[]
+}
+
+export const postHelp = (messages: ChatMessage[], ctx: HelpContext): Promise<HelpReply> =>
+  apiPost<HelpReply>('/help', { messages, page: ctx.page, search: ctx.search || null, paper_ids: ctx.paperIds })
 
 export const postChat = (paperIds: string[], messages: ChatMessage[]): Promise<ChatReply> =>
   apiPost<ChatReply>('/chat', { paper_ids: paperIds, messages })

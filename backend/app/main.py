@@ -13,6 +13,7 @@ from app.api.answer import router as answer_router
 from app.api.chat import router as chat_router
 from app.api.compare import router as compare_router
 from app.api.health import router as health_router
+from app.api.help import router as help_router
 from app.api.insights import router as insights_router
 from app.api.network import router as network_router
 from app.api.papers import router as papers_router
@@ -59,6 +60,7 @@ def create_app() -> FastAPI:
     app.include_router(compare_router)
     app.include_router(network_router)
     app.include_router(chat_router)
+    app.include_router(help_router)
     return app
 
 

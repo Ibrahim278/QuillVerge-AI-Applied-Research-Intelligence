@@ -127,3 +127,26 @@ class ChatReply(AIContent):
     text: str = Field(description="Markdown with [n] markers that match `citations`. Numbers follow `paper_ids`.")
     citations: list[Citation]
     covered: bool = Field(description="False when the papers do not answer the question.")
+
+
+class HelpRequest(BaseModel):
+    """The site-wide chatbot: help using QuillVerge, plus answers from the current search."""
+
+    messages: list[ChatMessage] = Field(min_length=1, max_length=20, description="Oldest first; the last is the user's.")
+    page: str | None = Field(default=None, max_length=200, description="The page the user is on, e.g. /results.")
+    search: str | None = Field(default=None, max_length=500, description="The current search question, if any.")
+    paper_ids: list[str] = Field(default_factory=list, max_length=8, description="Top papers of the current search.")
+
+
+class HelpLink(BaseModel):
+    path: str
+    label: str
+
+
+class HelpReply(AIContent):
+    """One chatbot turn. [n] markers match `citations` (numbers follow `paper_ids`)."""
+
+    text: str
+    citations: list[Citation]
+    links: list[HelpLink] = Field(description="QuillVerge pages the reply points to.")
+    search: str | None = Field(default=None, description="A search the bot suggests running.")
