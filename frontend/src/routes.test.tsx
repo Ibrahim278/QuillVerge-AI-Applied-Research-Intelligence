@@ -666,3 +666,13 @@ test('share button makes a link with the share id', async () => {
   const post = fetchMock.mock.calls.find((c) => String(c[0]).endsWith('/shares'))
   expect(JSON.parse(String(post?.[1]?.body)).params.q).toBe('bridge sensors')
 })
+
+test('theme toggle switches dark mode and remembers it', () => {
+  renderAt('/about')
+  fireEvent.click(screen.getByRole('button', { name: 'Switch to dark mode' }))
+  expect(document.documentElement).toHaveClass('dark')
+  expect(localStorage.getItem('quillverge.theme')).toBe('dark')
+  fireEvent.click(screen.getByRole('button', { name: 'Switch to light mode' }))
+  expect(document.documentElement).not.toHaveClass('dark')
+  expect(localStorage.getItem('quillverge.theme')).toBe('light')
+})

@@ -2,6 +2,7 @@ import { NavLink, Outlet } from 'react-router'
 import { ApiStatus } from '../components/ApiStatus'
 import { ChatWidget } from '../components/ChatWidget'
 import { Logo } from '../components/Logo'
+import { ThemeToggle } from '../components/ThemeToggle'
 
 const NAV = [
   { to: '/search', label: 'Search' },
@@ -39,8 +40,11 @@ export function AppLayout() {
               </li>
             ))}
           </ul>
-          <div className="ml-auto hidden shrink-0 md:block">
-            <ApiStatus />
+          <div className="ml-auto flex shrink-0 items-center gap-3">
+            <div className="hidden md:block">
+              <ApiStatus />
+            </div>
+            <ThemeToggle />
           </div>
         </nav>
       </header>
