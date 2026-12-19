@@ -34,9 +34,19 @@ QuillVerge is an AI-powered, **multi-page research web app** that works across *
 | **Search history** | Every search is saved in your browser with its results and AI answer. Reopen it from **History** or **Recent searches** and it shows instantly, without searching again; **Search again** fetches fresh results. Remove one search or clear them all. Nothing is stored on the server. |
 | **Honest by design** | No invented papers or reviews. Every metric names its source and fetch time, citation counts from different sources are never mixed, and all AI content is labelled. If Claude is unavailable, search still works. |
 
-![Results page: papers grouped by field](docs/screenshots/results-page.png)
+Screenshots from the live site (December 19, 2026):
 
-![Paper details: metrics per source and citations per year](docs/screenshots/paper-page.png)
+![Landing page with the QuillVerge AI logo](docs/screenshots/landing-page.jpg)
+
+![Cited AI answer from the top 8 papers, with links to Google Scholar and ResearchGate](docs/screenshots/ai-answer.jpg)
+
+![Results page: papers grouped by field, with citation counts and their source](docs/screenshots/results-page.jpg)
+
+![Paper details: AI summary, DOI and "Find it on" links](docs/screenshots/paper-page.jpg)
+
+![Citation metrics with source and fetch time, citations per year and Cite this paper](docs/screenshots/citation-metrics.jpg)
+
+![The QuillVerge AI chatbot in dark mode](docs/screenshots/chatbot-dark-mode.jpg)
 
 ![Reviews: published reviews by others, reader reviews and the AI review](docs/screenshots/published-reviews.png)
 

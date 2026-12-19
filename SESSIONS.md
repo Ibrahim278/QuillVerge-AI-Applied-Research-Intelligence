@@ -23,7 +23,7 @@ A running record of the work sessions on QuillVerge AI: what was decided, what c
 - IEEE Xplore: new connector on the official Metadata API. It needs a free key (`IEEE_XPLORE_API_KEY`); without one it is left out instead of showing as failed, and the About page says whether it is on. Records without a DOI are skipped (rule 1). Its citation counts are shown as IEEE's own, never mixed.
 - Google Scholar and ResearchGate: no public API and their terms forbid automated searching, so they are not queried (rule 4). Results show "Also search on Google Scholar / ResearchGate" links, and each paper has "Find it on" links.
 - README has a new Data sources section with every source, what it is used for and how to get access.
-**Changes:** PR 38 (logo, IEEE Xplore, links, docs); README screenshots to follow.
+**Changes:** PR 38 (logo, IEEE Xplore, links, docs). PR 39: six new README screenshots taken on the live site (landing page, cited AI answer, results, paper details, citation metrics, chatbot in dark mode); the old results and paper shots were replaced.
 **Open questions / next steps:** Ibrahim to request a free IEEE Xplore key at developer.ieee.org and add it on Render as `IEEE_XPLORE_API_KEY`.
 
 ## Session 14: Extras, chatbot and a bigger name (2026-12-19)
