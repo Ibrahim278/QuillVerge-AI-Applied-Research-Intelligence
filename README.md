@@ -150,10 +150,9 @@ Citation metrics already come back with every paper from `/search` and `/papers/
 | `POST /insights` | **Built.** Cross-field connections, transferable methods and research gaps from the papers whose ids you pass (2 to 12). Every item cites at least one of them; items that cite nothing are dropped. Labelled AI-generated. |
 | `POST /analytics` | *Not needed.* The Analytics page works out its statistics in the browser from the search results. |
 | `POST /network` | **Built.** Citation links (one paper cites another) and shared-reference links among up to 60 papers, from OpenAlex reference lists. |
-| `POST /chat` | **Built.** Research assistant: the next reply in a conversation about up to 12 papers, answered only from their abstracts with [n] citations. Says so when the papers do not cover the question. |
-| `POST /compare` | *Planned.* Side-by-side metrics and differences for two to four papers |
-| `GET/POST /library` | *Planned.* Saved collections and notes |
-| `POST /citations` | *Planned.* Format selected papers as IEEE, APA, Vancouver or BibTeX |
+| `POST /help` | **Built.** The chatbot on every page: explains how to use QuillVerge (from a fixed site guide) and answers about up to 8 papers of the current search with [n] citations. It never answers research questions from memory; it suggests a search instead. Labelled AI-generated. |
+| `GET/POST /library` | *Not needed.* The Library lives in the browser (localStorage). |
+| `POST /citations` | *Not needed.* Citations are formatted in the browser. |
 
 Inside the backend: source connectors, a metrics service that merges and caches citation data, an embedding layer that reranks results by meaning, the LLM agent that plans queries and reasons over results, the review store, and the citation formatter.
 

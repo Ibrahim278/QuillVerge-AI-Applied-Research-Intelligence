@@ -585,3 +585,42 @@ test('results show a rough time-saved estimate with its assumptions', async () =
   expect(await screen.findByText('7 min')).toBeInTheDocument()
   expect(screen.getByRole('link', { name: /Howard et al. 2020/ })).toHaveAttribute('href', 'https://doi.org/10.1016/j.envint.2020.105623')
 })
+
+test('chatbot on every page helps with the app and the current search', async () => {
+  saveSearch({ q: 'bridge sensors', limit: 60 }, twoFields)
+  const { fetchMock } = renderAt('/about', (url) =>
+    url.endsWith('/help')
+      ? json({
+          ai_generated: true,
+          model: 'claude-opus-5-5',
+          generated_at: '2026-12-19T21:00:00Z',
+          text: 'Fibre optics track strain [1]. Save papers in the Library.',
+          citations: [insights.citations[0]],
+          links: [
+            { path: '/library', label: 'Library' },
+            { path: '/insights', label: 'Insights' },
+          ],
+          search: 'fibre optic strain',
+        })
+      : json({}, 404),
+  )
+  fireEvent.click(screen.getByRole('button', { name: 'Open chatbot' }))
+  const bot = screen.getByRole('region', { name: 'QuillVerge chatbot' })
+  expect(bot).toHaveTextContent('bridge sensors')
+  fireEvent.change(within(bot).getByLabelText('Message the chatbot'), { target: { value: 'What do they use?' } })
+  fireEvent.click(within(bot).getByRole('button', { name: 'Send' }))
+  expect(await within(bot).findByText(/Fibre optics track strain/)).toBeInTheDocument()
+  expect(within(bot).getByText('AI-generated')).toBeInTheDocument()
+  expect(within(bot).getByRole('link', { name: 'Open Library' })).toHaveAttribute('href', '/library')
+  expect(within(bot).getByRole('link', { name: 'Open Insights' })).toHaveAttribute('href', '/insights?q=bridge%20sensors')
+  expect(within(bot).getByRole('link', { name: 'Search “fibre optic strain”' })).toHaveAttribute(
+    'href',
+    '/results?q=fibre%20optic%20strain',
+  )
+  const post = fetchMock.mock.calls.find((c) => String(c[0]).endsWith('/help'))
+  const body = JSON.parse(String(post?.[1]?.body))
+  expect(body.page).toBe('/about')
+  expect(body.search).toBe('bridge sensors')
+  expect(body.paper_ids).toEqual([bridge.paper.id, fracture.paper.id])
+  expect(body.messages).toEqual([{ role: 'user', content: 'What do they use?' }])
+})

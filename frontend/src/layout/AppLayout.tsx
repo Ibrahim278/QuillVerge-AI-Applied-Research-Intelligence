@@ -1,5 +1,6 @@
 import { NavLink, Outlet } from 'react-router'
 import { ApiStatus } from '../components/ApiStatus'
+import { ChatWidget } from '../components/ChatWidget'
 import { Logo } from '../components/Logo'
 
 const NAV = [
@@ -49,6 +50,7 @@ export function AppLayout() {
       <footer className="border-t border-gray-200 py-4 text-center text-xs text-gray-500">
         QuillVerge AI: Applied Research Intelligence. Where research fields converge.
       </footer>
+      <ChatWidget />
     </div>
   )
 }
