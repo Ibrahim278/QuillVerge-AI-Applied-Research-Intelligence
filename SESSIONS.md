@@ -24,7 +24,8 @@ A running record of the work sessions on QuillVerge AI: what was decided, what c
 - Shareable links (F27): `POST /shares` reruns (or reuses the cached) search and AI answer on the server, so a link can never carry papers the browser made up. Links look like `/results?q=...&s=<id>` and open the same results and answer at once. Stored for up to 30 days, but Render wipes its disk on each deploy; an expired link runs the search again and says so. PR 34.
 - Dark mode (F28): a toggle in the header. It follows the system setting until the user picks one. One CSS block swaps the grey scale and tint colours, so no page needed changes; charts are restyled through CSS too. PR 35.
 - PDF report (F29): `/report` is a printable report (answer and insights if already made, top 20 papers with citation sources, references in APA, IEEE or Vancouver). "Save as PDF" uses the browser's print window, so no PDF library was added, and it always prints in light colours. Linked from Results. PR 36.
-**Changes:** PRs 32 to 36, merged by Claude after tests passed.
+- Chatbot voice: Ibrahim asked it to speak as the software itself. It now answers as "QuillVerge AI" in the first person ("I am QuillVerge AI, your research assistant...") and never calls itself a chatbot or names the underlying model. Added a Clear chat button. PR 37.
+**Changes:** PRs 32 to 37, merged by Claude after tests passed.
 **Open questions / next steps:** try the chatbot, a share link and the PDF report on the live site, then warm the demo questions (each merge clears the Render cache).
 
 ## Session 13: Fix the citation network rate limit (2026-12-19)
