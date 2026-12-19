@@ -204,7 +204,7 @@ export default function AssistantPage() {
         )}
         {sourcePicker}
       </div>
-      {!collection && results.isPending && <p className="mt-10 text-center text-gray-500">Searching four sources…</p>}
+      {!collection && results.isPending && <p className="mt-10 text-center text-gray-500">Searching the research databases…</p>}
       {!collection && results.isError && (
         <p className="mt-10 rounded-lg border border-red-200 bg-red-50 p-4 text-red-700">The search failed: {results.error.message}</p>
       )}

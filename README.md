@@ -1,3 +1,5 @@
+<p align="center"><img src="frontend/public/logo.png" alt="QuillVerge AI logo" width="160"></p>
+
 # QuillVerge AI: Applied Research Intelligence
 
 > **Where research fields converge.** One research assistant that breaks down the walls between engineering and health disciplines.
@@ -24,7 +26,7 @@ QuillVerge is an AI-powered, **multi-page research web app** that works across *
 
 | | |
 |---|---|
-| **Search across four fields** | One question searches OpenAlex, Semantic Scholar, arXiv and PubMed at once. Claude adds each field's own terms (for example "structural health monitoring" for Civil), duplicates are merged, and local embeddings rank papers by meaning. |
+| **Search across four fields** | One question searches OpenAlex, Semantic Scholar, arXiv, PubMed and IEEE Xplore at once (see [Data sources](#data-sources)), with one-click links to run it on Google Scholar and ResearchGate. Claude adds each field's own terms (for example "structural health monitoring" for Civil), duplicates are merged, and local embeddings rank papers by meaning. |
 | **Results by field** | Papers grouped by Mechanical, Civil, Electrical and Health Care, or as one ranked list. Sort by relevance, citations or year; filter by field, year range, minimum citations and open access. |
 | **Cited AI answer** | An answer at the top of Results, written only from the top 8 papers. Every claim links to a retrieved paper; citations that do not match one are removed. |
 | **Paper details** | Authors, venue, DOI / arXiv / PubMed links, abstract, an AI summary (objective, method, results, limitations), citation metrics per source with fetch time, and a citations-per-year chart. |
@@ -92,6 +94,20 @@ On every page: an **Ask QuillVerge** chatbot that explains the app and answers a
 
 Students, engineers, healthcare professionals and researchers who want to find new ideas, judge which papers matter most, avoid duplicate work and speed up innovation across fields.
 
+## Data sources
+
+Every search goes to these sources at the same time, through their official APIs only. Nothing is scraped. Responses are cached for an hour, and each source has its own rate limiter. Every metric shows which source it came from and when it was fetched, and citation counts from different sources are never mixed.
+
+| Source | What QuillVerge uses it for | Access |
+|---|---|---|
+| [OpenAlex](https://openalex.org) | Papers in every field, citation counts, citations per year, reference lists (citation network), field tags, open-access status. Also runs the AI-expanded field queries. | Free. Optional `OPENALEX_API_KEY` raises the daily budget 10 times; `OPENALEX_EMAIL` is sent as the contact address. |
+| [Semantic Scholar](https://www.semanticscholar.org/product/api) | Papers, citation counts, influential citation counts, reference counts. | Free. `SEMANTIC_SCHOLAR_API_KEY` recommended; the keyless pool is often busy. |
+| [arXiv](https://info.arxiv.org/help/api/) | Preprints in engineering, physics and computing. No citation counts. | Free, no key. One call every 3 seconds. |
+| [PubMed](https://www.ncbi.nlm.nih.gov/books/NBK25501/) (NCBI E-utilities) | Health and life-science papers. No citation counts. | Free. Optional `NCBI_API_KEY` for a higher rate. |
+| [IEEE Xplore](https://developer.ieee.org) | IEEE journals and conferences, mostly electrical, electronic and computer engineering, with IEEE citation counts. Records without a DOI are skipped so every result can be cited. | Free key from [developer.ieee.org](https://developer.ieee.org) (register, create an app, wait for approval). Set `IEEE_XPLORE_API_KEY`; without it the source is simply left out. The About page shows whether it is on. |
+| [Crossref](https://www.crossref.org/documentation/retrieve-metadata/rest-api/) and [Europe PMC](https://europepmc.org/RestfulWebService) | Published peer reviews, decision letters and preprint evaluations linked to a paper. | Free, no key. |
+| [Google Scholar](https://scholar.google.com) and [ResearchGate](https://www.researchgate.net) | **Links only.** Results show "Also search on Google Scholar / ResearchGate", and each paper has "Find it on" links. | Neither offers a public search API, and both forbid automated searching in their terms, so QuillVerge never queries them itself. |
+
 ## How it works
 
 ```mermaid
@@ -120,7 +136,7 @@ flowchart LR
 | Charts and visuals | Recharts for line and bar charts, a force-directed graph library (such as react-force-graph or Cytoscape.js) for the citation network |
 | Backend | **FastAPI** REST API |
 | App database | SQLite (standard library `sqlite3`) for reader reviews and a cache of papers, metrics and AI output |
-| Data sources | **Built:** OpenAlex (citations per year), Semantic Scholar, arXiv, PubMed, Crossref and Europe PMC (published peer reviews). **Planned:** IEEE Xplore if a key arrives. OpenReview is left out because its API asks guests to pass a browser challenge. |
+| Data sources | **Built:** OpenAlex (citations per year), Semantic Scholar, arXiv, PubMed, IEEE Xplore (with a key), Crossref and Europe PMC (published peer reviews); links out to Google Scholar and ResearchGate. See [Data sources](#data-sources). OpenReview is left out because its API asks guests to pass a browser challenge. |
 
 ### Frontend
 
@@ -216,7 +232,7 @@ ANTHROPIC_API_KEY=your_anthropic_api_key   # Claude Opus 5.5 for query expansion
 SEMANTIC_SCHOLAR_API_KEY=recommended   # without it, Semantic Scholar rate-limits most searches
 OPENALEX_EMAIL=optional  # contact address sent to OpenAlex and Crossref (polite pool)
 OPENALEX_API_KEY=optional  # free OpenAlex key: 10x the keyless daily budget
-IEEE_XPLORE_API_KEY=optional
+IEEE_XPLORE_API_KEY=optional  # free key from developer.ieee.org; turns on the IEEE Xplore source
 NCBI_API_KEY=optional   # PubMed
 VITE_API_URL=http://localhost:8000   # where the frontend finds the backend
 # Optional switches
@@ -238,7 +254,7 @@ QuillVerge is live:
 
 **How it deploys.** Both hosts watch `main` on GitHub. Merging a pull request redeploys both: Render rebuilds the backend from [`render.yaml`](render.yaml) (root `backend`, Python, free plan) and Vercel rebuilds the frontend from `frontend/` using [`frontend/vercel.json`](frontend/vercel.json). Nothing needs to be run by hand.
 
-**Settings.** On Render: `ANTHROPIC_API_KEY`, `CORS_ORIGINS` (the Vercel URL), and optionally `SEMANTIC_SCHOLAR_API_KEY`, `OPENALEX_EMAIL`, `OPENALEX_API_KEY` (recommended: Render shares IP addresses, so the keyless OpenAlex budget runs out), `NCBI_API_KEY` and `CORS_ORIGIN_REGEX` for Vercel preview builds. On Vercel: `VITE_API_URL` (the Render URL, no trailing slash).
+**Settings.** On Render: `ANTHROPIC_API_KEY`, `CORS_ORIGINS` (the Vercel URL), and optionally `SEMANTIC_SCHOLAR_API_KEY`, `OPENALEX_EMAIL`, `OPENALEX_API_KEY` (recommended: Render shares IP addresses, so the keyless OpenAlex budget runs out), `NCBI_API_KEY`, `IEEE_XPLORE_API_KEY` and `CORS_ORIGIN_REGEX` for Vercel preview builds. On Vercel: `VITE_API_URL` (the Render URL, no trailing slash).
 
 **What to expect on the free tiers**
 
@@ -320,7 +336,7 @@ The hour-by-hour plan to the deadline is in [ROADMAP.md](ROADMAP.md).
 - [x] Compare page
 - [x] Library with collections and notes
 - [x] Research assistant chat
-- [ ] IEEE Xplore connector
+- [x] IEEE Xplore connector (on when `IEEE_XPLORE_API_KEY` is set)
 
 ## Acknowledgements
 

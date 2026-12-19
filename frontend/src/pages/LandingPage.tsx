@@ -20,7 +20,7 @@ const STEPS = [
   },
   {
     title: 'Search four fields at once',
-    text: 'It queries OpenAlex, Semantic Scholar, arXiv and PubMed together and groups the papers by discipline.',
+    text: 'It queries OpenAlex, Semantic Scholar, arXiv, PubMed and IEEE Xplore together and groups the papers by discipline.',
   },
   {
     title: 'Understand and judge',
@@ -55,7 +55,7 @@ const FEATURES = [
   },
 ]
 
-const SOURCES = ['OpenAlex', 'Semantic Scholar', 'arXiv', 'PubMed']
+const SOURCES = ['OpenAlex', 'Semantic Scholar', 'arXiv', 'PubMed', 'IEEE Xplore']
 
 export default function LandingPage() {
   return (
@@ -63,7 +63,7 @@ export default function LandingPage() {
       {/* Hero */}
       <section className="relative overflow-hidden bg-gradient-to-b from-brand-900 to-brand-700 px-4 pt-20 pb-24 text-center text-white">
         <div className="mx-auto max-w-3xl">
-          <Logo className="mx-auto h-20 w-20 drop-shadow-lg sm:h-24 sm:w-24" />
+          <Logo large className="mx-auto h-28 w-28 drop-shadow-lg sm:h-36 sm:w-36" />
           <h1 className="mt-6 text-6xl font-bold tracking-tight sm:text-7xl md:text-8xl">
             QuillVerge <span className="text-brand-50/80">AI</span>
           </h1>

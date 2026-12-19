@@ -39,7 +39,7 @@ export default function NetworkPage() {
       {(results.isPending || (results.data && network.isPending)) && (
         <div className="mt-10">
           <p className="text-center text-gray-500">
-            {results.isPending ? 'Searching four sources…' : 'Reading reference lists from OpenAlex…'}
+            {results.isPending ? 'Searching the research databases…' : 'Reading reference lists from OpenAlex…'}
           </p>
           {results.isPending && <SlowHint />}
         </div>

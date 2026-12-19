@@ -3,13 +3,15 @@
 import asyncio
 import re
 import time
-from collections.abc import Iterable, Sequence
+from collections.abc import Callable, Iterable, Sequence
 from enum import Enum
 
 import httpx
 
 from app.schemas import Discipline, Paper, PaperMetrics, SearchResult, Source, SourceStatus
 from app.sources.arxiv import ArxivConnector
+from app.sources.ieee_xplore import IeeeXploreConnector
+from app.sources import ieee_xplore
 from app.sources.base import SearchHit, SourceConnector, make_client, normalize_title, paper_id
 from app.sources.openalex import OpenAlexConnector
 from app.sources.pubmed import PubMedConnector
@@ -20,7 +22,14 @@ CONNECTORS: dict[Source, SourceConnector] = {
     Source.SEMANTIC_SCHOLAR: SemanticScholarConnector(),
     Source.ARXIV: ArxivConnector(),
     Source.PUBMED: PubMedConnector(),
+    Source.IEEE_XPLORE: IeeeXploreConnector(),
 }
+# Sources that need a key the server may not have. Without it they are left out, not failed.
+OPTIONAL: dict[Source, Callable[[], bool]] = {Source.IEEE_XPLORE: ieee_xplore.enabled}
+
+
+def active_sources() -> list[Source]:
+    return [s for s in CONNECTORS if OPTIONAL.get(s, lambda: True)()]
 
 # When sorting by citations we read one source at a time, in this order, so
 # counts from different sources are never mixed (CLAUDE.md rule 2).
@@ -227,7 +236,8 @@ async def search_sources(
     `extra_queries` (from query expansion) are also run on OpenAlex, and their
     hits join the ranking as extra ranked lists.
     """
-    chosen = [s for s in (sources or CONNECTORS) if s in CONNECTORS]
+    active = active_sources()
+    chosen = [s for s in (sources or active) if s in active]
     extras = list(extra_queries) if EXTRA_QUERY_SOURCE in chosen else []
     key = (
         " ".join(query.lower().split()),

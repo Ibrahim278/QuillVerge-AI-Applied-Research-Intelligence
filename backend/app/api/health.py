@@ -3,6 +3,8 @@ from pydantic import BaseModel
 
 from app import __version__
 from app.core.config import get_settings
+from app.schemas import Source
+from app.sources.aggregate import active_sources
 
 router = APIRouter(tags=["health"])
 
@@ -12,6 +14,7 @@ class Health(BaseModel):
     version: str
     llm_model: str
     llm_configured: bool
+    sources: list[Source] = []
 
 
 @router.get("/health", response_model=Health)
@@ -22,4 +25,5 @@ async def health() -> Health:
         version=__version__,
         llm_model=settings.llm_model,
         llm_configured=settings.llm_configured,
+        sources=active_sources(),
     )

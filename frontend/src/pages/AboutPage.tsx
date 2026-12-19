@@ -7,7 +7,7 @@ import { DISCIPLINES } from '../types'
 const STEPS = [
   ['Ask', 'You type a research question in plain English and can pick fields.'],
   ['Expand', 'AI adds the words each field uses for the same idea, so a Civil paper on "structural health monitoring" is found for a question about "sensors".'],
-  ['Search', 'OpenAlex, Semantic Scholar, arXiv and PubMed are searched at the same time. Duplicates are merged by DOI, arXiv ID or PubMed ID.'],
+  ['Search', 'OpenAlex, Semantic Scholar, arXiv, PubMed and IEEE Xplore are searched at the same time. Duplicates are merged by DOI, arXiv ID or PubMed ID.'],
   ['Rank', 'Results are combined with reciprocal rank fusion, then re-ranked by meaning with a local embedding model (all-MiniLM-L6-v2).'],
   ['Explain', 'AI writes a cited answer, per-paper summaries and reviews, and cross-field insights, using only the papers that were found.'],
 ] as const
@@ -17,6 +17,8 @@ const SOURCES = [
   ['Semantic Scholar', 'https://www.semanticscholar.org/product/api', 'Papers, citation counts, influential citation counts, reference counts.'],
   ['arXiv', 'https://info.arxiv.org/help/api/', 'Preprints in engineering and physics. No citation counts.'],
   ['PubMed', 'https://www.ncbi.nlm.nih.gov/books/NBK25501/', 'Health and life-science papers. No citation counts.'],
+  ['IEEE Xplore', 'https://developer.ieee.org', 'IEEE journals and conferences (mostly electrical, electronic and computer engineering), with IEEE citation counts. Needs a free IEEE API key on the server.'],
+  ['Google Scholar and ResearchGate', 'https://scholar.google.com', 'Neither offers a public API, and their terms do not allow automated searching. QuillVerge gives you one-click links to run the same search or find a paper there instead.'],
   ['Crossref and Europe PMC', 'https://www.crossref.org/documentation/retrieve-metadata/rest-api/', 'Published peer reviews linked to a paper, where they exist.'],
 ] as const
 
@@ -79,7 +81,16 @@ export default function AboutPage() {
                 {name}
               </a>
             </dt>
-            <dd className="text-sm">{text}</dd>
+            <dd className="text-sm">
+              {text}
+              {name === 'IEEE Xplore' && health.data?.sources && (
+                <span className="ml-1 text-gray-500">
+                  {health.data.sources.includes('ieee_xplore')
+                    ? 'Switched on for this server.'
+                    : 'Not switched on yet on this server.'}
+                </span>
+              )}
+            </dd>
           </div>
         ))}
       </dl>

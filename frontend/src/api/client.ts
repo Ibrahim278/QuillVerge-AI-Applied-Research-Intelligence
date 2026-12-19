@@ -18,6 +18,7 @@ import type {
   SearchResult,
   SharedSearch,
   SortBy,
+  Source,
   TermTranslation,
 } from '../types'
 
@@ -67,6 +68,8 @@ export interface Health {
   version: string
   llm_model: string
   llm_configured: boolean
+  /** Sources this server searches (IEEE Xplore only with a key). */
+  sources?: Source[]
 }
 
 export const getHealth = (): Promise<Health> => apiGet<Health>('/health')

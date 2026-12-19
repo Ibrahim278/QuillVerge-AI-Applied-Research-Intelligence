@@ -8,6 +8,7 @@ import { SaveButton } from '../components/SaveButton'
 import { ReviewsSection } from '../components/ReviewsSection'
 import { TermTranslator } from '../components/TermTranslator'
 import { formatFetched, primaryMetrics, SOURCE_LABELS, type Paper, type PaperMetrics } from '../types'
+import { ExternalSearchLinks } from '../components/ExternalSearchLinks'
 
 function identifierLinks(paper: Paper): { label: string; href: string }[] {
   const links = []
@@ -114,6 +115,9 @@ export default function PaperPage() {
             Publisher page
           </a>
         )}
+      </div>
+      <div className="mt-2">
+        <ExternalSearchLinks query={`"${paper.title}"`} label="Find it on" />
       </div>
 
       <div className="mt-8">

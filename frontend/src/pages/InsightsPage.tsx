@@ -112,7 +112,7 @@ export default function InsightsPage() {
 
       {results.isPending && (
         <div className="mt-10">
-          <p className="text-center text-gray-500">Searching four sources…</p>
+          <p className="text-center text-gray-500">Searching the research databases…</p>
           <SlowHint />
         </div>
       )}
