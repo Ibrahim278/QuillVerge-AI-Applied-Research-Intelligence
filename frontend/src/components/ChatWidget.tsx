@@ -68,7 +68,8 @@ export function ChatWidget() {
   }
 
   const starters = [
-    'What can QuillVerge do?',
+    'Who are you?',
+    'What can you do?',
     'How do I compare papers?',
     ...(paperIds.length ? ['What do the top papers of my search find?'] : []),
   ]
@@ -83,30 +84,48 @@ export function ChatWidget() {
         >
           <header className="flex items-start justify-between gap-2 border-b border-gray-100 px-4 py-3">
             <div>
-              <h2 className="font-semibold text-brand-900">Ask QuillVerge</h2>
+              <h2 className="font-semibold text-brand-900">QuillVerge AI</h2>
               <p className="mt-0.5 text-xs text-gray-500">
                 {search ? (
                   <>
-                    Help with the app, or questions about “{search.q}” ({paperIds.length} papers)
+                    Ask how I work, or about “{search.q}” ({paperIds.length} papers)
                   </>
                 ) : (
-                  'Help with the app. Run a search to ask about papers.'
+                  'Ask how I work. Run a search to ask about papers.'
                 )}
               </p>
             </div>
-            <button
-              type="button"
-              onClick={() => setOpen(false)}
-              aria-label="Close chatbot"
-              className="rounded p-1 text-gray-500 hover:bg-gray-100 hover:text-gray-900"
-            >
-              ✕
-            </button>
+            <div className="flex shrink-0 items-center gap-1">
+              {turns.length > 0 && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setTurns([])
+                    send.reset()
+                  }}
+                  disabled={send.isPending}
+                  className="rounded px-2 py-1 text-xs text-gray-600 hover:bg-gray-100 hover:text-gray-900 disabled:opacity-50"
+                >
+                  Clear chat
+                </button>
+              )}
+              <button
+                type="button"
+                onClick={() => setOpen(false)}
+                aria-label="Close chatbot"
+                className="rounded p-1 text-gray-500 hover:bg-gray-100 hover:text-gray-900"
+              >
+                ✕
+              </button>
+            </div>
           </header>
           <ol aria-label="Chatbot conversation" className="flex-1 space-y-3 overflow-y-auto p-4 text-sm">
             {turns.length === 0 && (
               <li className="text-gray-600">
-                <p>Hi! I can show you around QuillVerge and answer questions about your current search.</p>
+                <p>
+                  Hi, I am QuillVerge AI, your research assistant. Ask me how I work, or ask about the papers from your
+                  current search. How can I help you?
+                </p>
                 <div className="mt-3 flex flex-col items-start gap-2">
                   {starters.map((s) => (
                     <button
@@ -203,7 +222,14 @@ export function ChatWidget() {
         aria-label={open ? 'Close chatbot' : 'Open chatbot'}
         className="fixed right-4 bottom-4 z-40 flex items-center gap-2 rounded-full bg-brand-600 px-4 py-3 text-sm font-medium text-white shadow-lg hover:bg-brand-700"
       >
-        <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+        <svg
+          viewBox="0 0 24 24"
+          className="h-5 w-5"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          aria-hidden="true"
+        >
           <path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z" strokeLinejoin="round" />
         </svg>
         <span className="hidden sm:inline">{open ? 'Close' : 'Ask QuillVerge'}</span>

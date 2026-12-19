@@ -52,6 +52,8 @@ async def test_help_suggests_a_search_instead_of_answering_from_memory(llm):
     reply = await help_mod.help_reply(ask("What causes bridge corrosion?"), [])
     assert reply.search == "bridge corrosion sensors"
     assert "Never answer research questions from your own knowledge" in fake.calls[0]["system"]
+    assert "You are QuillVerge AI" in fake.calls[0]["system"]
+    assert "Speak as the software itself" in fake.calls[0]["system"]
 
 
 async def test_help_rejects_replies_without_text(llm):
