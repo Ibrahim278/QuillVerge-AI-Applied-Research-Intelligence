@@ -83,7 +83,10 @@ QuillVerge is an AI-powered, **multi-page research web app** that works across *
 | **Compare** | Two to four papers from your Library side by side: metrics table with sources, overlaid citation trends and a cited AI summary of the differences. |
 | **Research assistant** | Chat about a search's top papers or a Library collection. Every answer cites the papers it uses, and it says when they don't cover the question. |
 | **Library** | Saved collections with personal notes, kept in this browser, and citation export for a whole collection. |
+| **Search report** | A printable report of a search: the AI answer and insights (if made), the top 20 papers with citation counts and their source, and references in APA, IEEE or Vancouver. "Save as PDF" opens the print window. |
 | **About** | How QuillVerge works, each data source, how each metric is calculated, how AI content is labelled and where your data goes. |
+
+On every page: an **Ask QuillVerge** chatbot that explains the app and answers about the current search's papers, and a **dark mode** toggle. Results also has **Share**, a link that opens the same results and answer for anyone.
 
 ### Who it is for
 

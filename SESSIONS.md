@@ -15,6 +15,18 @@ A running record of the work sessions on QuillVerge AI: what was decided, what c
 
 ---
 
+## Session 14: Extras, chatbot and a bigger name (2026-12-19)
+
+**Goal:** Ibrahim asked for the suggested extras (shareable links, dark mode, PDF report), a chatbot, and a much larger software name on the landing page. Ibrahim chose to let Claude merge each PR once its tests pass.
+**Decisions:**
+- Landing page: "QuillVerge AI" is now the main heading at 6xl to 8xl size, with "Applied Research Intelligence" and the tagline under it. PR 32.
+- Chatbot (F26): an "Ask QuillVerge" window on every page, separate from the Assistant page. `POST /help` answers questions about the app from a fixed site guide (it can only link to real pages) and questions about the current search from its top 8 papers, with checked [n] citations. It never answers research questions from memory; it suggests a search instead. It reads the search from history, so opening it never starts a search. PR 33.
+- Shareable links (F27): `POST /shares` reruns (or reuses the cached) search and AI answer on the server, so a link can never carry papers the browser made up. Links look like `/results?q=...&s=<id>` and open the same results and answer at once. Stored for up to 30 days, but Render wipes its disk on each deploy; an expired link runs the search again and says so. PR 34.
+- Dark mode (F28): a toggle in the header. It follows the system setting until the user picks one. One CSS block swaps the grey scale and tint colours, so no page needed changes; charts are restyled through CSS too. PR 35.
+- PDF report (F29): `/report` is a printable report (answer and insights if already made, top 20 papers with citation sources, references in APA, IEEE or Vancouver). "Save as PDF" uses the browser's print window, so no PDF library was added, and it always prints in light colours. Linked from Results. PR 36.
+**Changes:** PRs 32 to 36, merged by Claude after tests passed.
+**Open questions / next steps:** try the chatbot, a share link and the PDF report on the live site, then warm the demo questions (each merge clears the Render cache).
+
 ## Session 13: Fix the citation network rate limit (2026-12-19)
 
 **Goal:** The live Network page failed with OpenAlex "429 Too Many Requests". The error text showed the full request URL, including our contact e-mail.

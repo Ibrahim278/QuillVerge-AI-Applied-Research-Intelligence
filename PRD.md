@@ -122,6 +122,7 @@ Research, however, is split up by discipline. Each field has its own journals, d
 | F26 | **Site-wide chatbot** | A chat window on every page that explains how to use QuillVerge and answers questions about the current search from its top papers, with citations. Suggests a search instead of answering from memory. Built. | Could |
 | F27 | **Shareable search links** | A Share button on Results makes a link that opens the same results and AI answer for anyone. Built. | Could |
 | F28 | **Dark mode** | A light/dark toggle in the header. Follows the system setting until the user picks one, and remembers the choice in the browser. Built. | Could |
+| F29 | **Search report (PDF)** | A printable report of a search: AI answer and insights (labelled), top papers with metric sources, and references. Saved as PDF through the browser print window. Built. | Could |
 
 ## 7. Non-functional requirements
 
