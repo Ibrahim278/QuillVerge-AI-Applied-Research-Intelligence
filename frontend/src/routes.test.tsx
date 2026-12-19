@@ -102,6 +102,7 @@ function renderAt(path: string, fetchImpl?: (url: string) => Promise<Response>) 
 
 test('landing page shows the tagline and a working search', async () => {
   const { router } = renderAt('/')
+  expect(screen.getByRole('heading', { level: 1, name: 'QuillVerge AI' })).toBeInTheDocument()
   expect(screen.getByRole('heading', { name: 'Where research fields converge' })).toBeInTheDocument()
   fireEvent.click(screen.getByRole('button', { name: 'Material degradation in bridges' }))
   expect(await screen.findByRole('heading', { name: 'Material degradation in bridges' })).toBeInTheDocument()

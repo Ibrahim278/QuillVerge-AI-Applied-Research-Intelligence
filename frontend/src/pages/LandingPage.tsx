@@ -63,13 +63,14 @@ export default function LandingPage() {
       {/* Hero */}
       <section className="relative overflow-hidden bg-gradient-to-b from-brand-900 to-brand-700 px-4 pt-20 pb-24 text-center text-white">
         <div className="mx-auto max-w-3xl">
-          <Logo className="mx-auto h-16 w-16 drop-shadow-lg" />
-          <p className="mt-6 text-sm font-medium tracking-widest text-brand-50/80 uppercase">
-            QuillVerge AI: Applied Research Intelligence
-          </p>
-          <h1 className="mt-3 text-4xl font-semibold tracking-tight sm:text-5xl">
-            Where research fields converge
+          <Logo className="mx-auto h-20 w-20 drop-shadow-lg sm:h-24 sm:w-24" />
+          <h1 className="mt-6 text-6xl font-bold tracking-tight sm:text-7xl md:text-8xl">
+            QuillVerge <span className="text-brand-50/80">AI</span>
           </h1>
+          <p className="mt-3 text-sm font-medium tracking-widest text-brand-50/80 uppercase sm:text-base">
+            Applied Research Intelligence
+          </p>
+          <h2 className="mt-6 text-2xl font-semibold tracking-tight sm:text-3xl">Where research fields converge</h2>
           <p className="mx-auto mt-5 max-w-2xl text-lg text-brand-50/90">
             Ask one question and find the answers hiding in other disciplines. QuillVerge searches
             Mechanical, Civil, Electrical and Health Care research together, explains it in plain
