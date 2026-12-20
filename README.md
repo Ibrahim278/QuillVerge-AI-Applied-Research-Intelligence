@@ -199,15 +199,18 @@ This project is being built for the **Pak Angels Hackathon**, which has a tight 
 
 ## Evaluation
 
-We will measure QuillVerge on:
+We ran 15 cross-field questions against the live app on 20 December 2026 and scored the results against the PRD targets. Full method, per-question results and known weaknesses: [docs/EVALUATION.md](docs/EVALUATION.md).
 
-- **Search relevance**: are the returned papers actually useful for the question?
-- **Summary accuracy**: do summaries match the source papers?
-- **Cross-field connections**: how well does it link work between disciplines?
-- **Research time saved**: how much faster is it than searching manually?
-- **Metric accuracy**: do citation counts and trends match the original data sources?
+| Metric | How we measured it | Target | Result |
+|---|---|---|---|
+| **Search relevance** | Precision@10, each paper labelled from its title and abstract | ≥ 0.7 | **0.89** |
+| **Summary accuracy** | 27 AI summaries read against their abstracts | ≥ 85% | **100%** |
+| **Cross-field connections** | Top 10 covers 2+ fields and Insights finds a connection | ≥ 70% | **93%** (14 of 15) |
+| **Citation correctness** | Every cited ID resolved at Crossref, arXiv or OpenAlex, and was a retrieved paper | 100% | **100%** (248 of 248) |
+| **Research time saved** | The app's own estimate: manual search and screening vs. QuillVerge's time | ≥ 50% | **~99%** (33 s vs. ~105 min, estimated) |
+| **Metric accuracy** | 20 OpenAlex citation counts re-fetched from OpenAlex | 100% | **100%** (20 of 20) |
 
-Targets are in the [PRD](PRD.md#11-evaluation-and-success-metrics).
+The weakest question was "smart grid demand response for hospitals" (precision 0.1): it drifted to general smart-grid papers. A usability test with users has not been run yet. Scripts and raw data are in [`eval/`](eval/).
 
 ## Getting started
 
@@ -342,7 +345,8 @@ The hour-by-hour plan to the deadline is in [ROADMAP.md](ROADMAP.md).
 - [x] Citation export (APA, IEEE, Vancouver, BibTeX)
 - [x] Search history saved in the browser
 - [x] Deployed: Vercel frontend and Render backend
-- [ ] Demo and evaluation results
+- [x] Evaluation results ([docs/EVALUATION.md](docs/EVALUATION.md))
+- [ ] Demo video
 
 **Stretch goals**
 

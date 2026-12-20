@@ -234,6 +234,8 @@ The project description asks us to evaluate on the first five dimensions; the la
 | **Metric accuracy** | Spot-check citation counts for 20 papers against the source's own website. | 100% match the named source |
 | **Usability** | Short task test with 5 users (find, judge and save the 3 most relevant papers). | Most users finish without help |
 
+First results (20 Dec 2026, 15 questions on the live app): precision@10 0.89, summary accuracy 100%, cross-field 93%, citation correctness 100%, estimated time saved about 99%, metric accuracy 100%. Usability not yet tested. Details in [docs/EVALUATION.md](docs/EVALUATION.md).
+
 ## 12. Milestones (hackathon timeline)
 
 | Phase | Deliverable |

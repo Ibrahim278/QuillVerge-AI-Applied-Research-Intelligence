@@ -1,0 +1,2309 @@
+{
+ "summary": {
+  "citations_checked": 248,
+  "unique_papers_cited": 146,
+  "cited_paper_was_retrieved": 248,
+  "cited_paper_resolves": 248,
+  "dangling_markers": 0,
+  "metric_papers_checked": 20,
+  "metric_exact_match": 20
+ },
+ "citations": [
+  {
+   "question": "Q01",
+   "kind": "answer",
+   "paper_id": "doi:10.7190/shu-thesis-00223",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q01",
+   "kind": "answer",
+   "paper_id": "doi:10.12913/22998624/211667",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q01",
+   "kind": "answer",
+   "paper_id": "openalex:W2373715492",
+   "retrieved": true,
+   "resolves": true,
+   "how": "openalex 200"
+  },
+  {
+   "question": "Q01",
+   "kind": "answer",
+   "paper_id": "doi:10.35784/acs_8034",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q01",
+   "kind": "answer",
+   "paper_id": "doi:10.1007/bf00572913",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q01",
+   "kind": "answer",
+   "paper_id": "openalex:W7217869538",
+   "retrieved": true,
+   "resolves": true,
+   "how": "openalex 200"
+  },
+  {
+   "question": "Q01",
+   "kind": "answer",
+   "paper_id": "doi:10.4236/jbise.2018.1112028",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q01",
+   "kind": "answer",
+   "paper_id": "doi:10.3390/s17112635",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q01",
+   "kind": "answer",
+   "dangling_markers": []
+  },
+  {
+   "question": "Q01",
+   "kind": "insights",
+   "paper_id": "doi:10.7190/shu-thesis-00223",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q01",
+   "kind": "insights",
+   "paper_id": "doi:10.12913/22998624/211667",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q01",
+   "kind": "insights",
+   "paper_id": "openalex:W2373715492",
+   "retrieved": true,
+   "resolves": true,
+   "how": "openalex 200"
+  },
+  {
+   "question": "Q01",
+   "kind": "insights",
+   "paper_id": "doi:10.35784/acs_8034",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q01",
+   "kind": "insights",
+   "paper_id": "openalex:W7217869538",
+   "retrieved": true,
+   "resolves": true,
+   "how": "openalex 200"
+  },
+  {
+   "question": "Q01",
+   "kind": "insights",
+   "paper_id": "doi:10.4236/jbise.2018.1112028",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q01",
+   "kind": "insights",
+   "paper_id": "doi:10.3390/s17112635",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q01",
+   "kind": "insights",
+   "paper_id": "doi:10.1038/s41598-017-01009-7",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q01",
+   "kind": "insights",
+   "paper_id": "doi:10.3390/s19040955",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q01",
+   "kind": "insights",
+   "dangling_markers": []
+  },
+  {
+   "question": "Q02",
+   "kind": "answer",
+   "paper_id": "doi:10.1080/15732479.2020.1750041",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q02",
+   "kind": "answer",
+   "paper_id": "doi:10.1149/ma2024-01181235mtgabs",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q02",
+   "kind": "answer",
+   "paper_id": "doi:10.1016/b978-008042835-2/50135-1",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q02",
+   "kind": "answer",
+   "paper_id": "openalex:W1607704897",
+   "retrieved": true,
+   "resolves": true,
+   "how": "openalex 200"
+  },
+  {
+   "question": "Q02",
+   "kind": "answer",
+   "paper_id": "doi:10.1186/s43251-026-00220-9",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q02",
+   "kind": "answer",
+   "paper_id": "doi:10.1007/s41024-025-00649-x",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q02",
+   "kind": "answer",
+   "paper_id": "doi:10.1016/j.istruc.2025.108303",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q02",
+   "kind": "answer",
+   "paper_id": "arxiv:1402.4180",
+   "retrieved": true,
+   "resolves": true,
+   "how": "arxiv 200"
+  },
+  {
+   "question": "Q02",
+   "kind": "answer",
+   "dangling_markers": []
+  },
+  {
+   "question": "Q02",
+   "kind": "insights",
+   "paper_id": "doi:10.1080/15732479.2020.1750041",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q02",
+   "kind": "insights",
+   "paper_id": "doi:10.1149/ma2024-01181235mtgabs",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q02",
+   "kind": "insights",
+   "paper_id": "openalex:W1607704897",
+   "retrieved": true,
+   "resolves": true,
+   "how": "openalex 200"
+  },
+  {
+   "question": "Q02",
+   "kind": "insights",
+   "paper_id": "doi:10.1186/s43251-026-00220-9",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q02",
+   "kind": "insights",
+   "paper_id": "arxiv:1402.4180",
+   "retrieved": true,
+   "resolves": true,
+   "how": "arxiv 200"
+  },
+  {
+   "question": "Q02",
+   "kind": "insights",
+   "paper_id": "doi:10.1515/cdbme-2022-1072",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q02",
+   "kind": "insights",
+   "paper_id": "doi:10.2749/wroclaw.2020.1109",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q02",
+   "kind": "insights",
+   "dangling_markers": []
+  },
+  {
+   "question": "Q03",
+   "kind": "answer",
+   "paper_id": "doi:10.1109/tnsre.2017.2737539",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q03",
+   "kind": "answer",
+   "paper_id": "doi:10.1126/scitranslmed.aao6990",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q03",
+   "kind": "answer",
+   "paper_id": "doi:10.1145/3648355",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q03",
+   "kind": "answer",
+   "paper_id": "doi:10.17760/d20409220",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q03",
+   "kind": "answer",
+   "paper_id": "doi:10.3389/fnbot.2021.702031",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q03",
+   "kind": "answer",
+   "paper_id": "doi:10.3389/fnins.2021.733359",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q03",
+   "kind": "answer",
+   "paper_id": "doi:10.1109/mpot.2023.3236143",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q03",
+   "kind": "answer",
+   "paper_id": "doi:10.1109/biorob66782.2026.11681464",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q03",
+   "kind": "answer",
+   "dangling_markers": []
+  },
+  {
+   "question": "Q03",
+   "kind": "insights",
+   "paper_id": "doi:10.1109/tnsre.2017.2737539",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q03",
+   "kind": "insights",
+   "paper_id": "doi:10.1126/scitranslmed.aao6990",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q03",
+   "kind": "insights",
+   "paper_id": "doi:10.1145/3648355",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q03",
+   "kind": "insights",
+   "paper_id": "doi:10.17760/d20409220",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q03",
+   "kind": "insights",
+   "paper_id": "doi:10.3389/fnbot.2021.702031",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q03",
+   "kind": "insights",
+   "paper_id": "doi:10.3389/fnins.2021.733359",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q03",
+   "kind": "insights",
+   "paper_id": "doi:10.1109/mpot.2023.3236143",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q03",
+   "kind": "insights",
+   "paper_id": "doi:10.1109/biorob66782.2026.11681464",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q03",
+   "kind": "insights",
+   "paper_id": "openalex:W1074102665",
+   "retrieved": true,
+   "resolves": true,
+   "how": "openalex 200"
+  },
+  {
+   "question": "Q03",
+   "kind": "insights",
+   "paper_id": "doi:10.1088/1741-2552/ab059b",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q03",
+   "kind": "insights",
+   "dangling_markers": []
+  },
+  {
+   "question": "Q04",
+   "kind": "answer",
+   "paper_id": "doi:10.3390/met15030333",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q04",
+   "kind": "answer",
+   "paper_id": "doi:10.1016/j.medengphy.2013.09.009",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q04",
+   "kind": "answer",
+   "paper_id": "doi:10.3389/fbioe.2023.1133869",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q04",
+   "kind": "answer",
+   "paper_id": "doi:10.1016/s0169-2607(03)00042-7",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q04",
+   "kind": "answer",
+   "paper_id": "doi:10.1016/j.medengphy.2025.104321",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q04",
+   "kind": "answer",
+   "paper_id": "doi:10.3389/fbioe.2023.1240125",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q04",
+   "kind": "answer",
+   "paper_id": "doi:10.1016/j.biomaterials.2009.07.053",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q04",
+   "kind": "answer",
+   "paper_id": "doi:10.1016/j.medengphy.2023.104078",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q04",
+   "kind": "answer",
+   "dangling_markers": []
+  },
+  {
+   "question": "Q04",
+   "kind": "insights",
+   "paper_id": "doi:10.3390/met15030333",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q04",
+   "kind": "insights",
+   "paper_id": "doi:10.1016/j.medengphy.2013.09.009",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q04",
+   "kind": "insights",
+   "paper_id": "doi:10.3389/fbioe.2023.1133869",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q04",
+   "kind": "insights",
+   "paper_id": "doi:10.1016/s0169-2607(03)00042-7",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q04",
+   "kind": "insights",
+   "paper_id": "doi:10.1016/j.medengphy.2025.104321",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q04",
+   "kind": "insights",
+   "paper_id": "doi:10.3389/fbioe.2023.1240125",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q04",
+   "kind": "insights",
+   "paper_id": "doi:10.1016/j.biomaterials.2009.07.053",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q04",
+   "kind": "insights",
+   "paper_id": "doi:10.1016/j.medengphy.2023.104078",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q04",
+   "kind": "insights",
+   "paper_id": "doi:10.1016/j.ijfatigue.2021.106160",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q04",
+   "kind": "insights",
+   "paper_id": "doi:10.1038/s41598-023-49846-z",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q04",
+   "kind": "insights",
+   "dangling_markers": []
+  },
+  {
+   "question": "Q05",
+   "kind": "answer",
+   "paper_id": "doi:10.1016/j.energy.2019.116140",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q05",
+   "kind": "answer",
+   "paper_id": "doi:10.1016/j.nanoen.2020.105567",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q05",
+   "kind": "answer",
+   "paper_id": "doi:10.1007/s42417-025-02104-0",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q05",
+   "kind": "answer",
+   "paper_id": "doi:10.3390/s20123512",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q05",
+   "kind": "answer",
+   "paper_id": "doi:10.1088/1742-6596/1052/1/012113",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q05",
+   "kind": "answer",
+   "paper_id": "doi:10.1177/1045389x17704917",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q05",
+   "kind": "answer",
+   "paper_id": "doi:10.82444/warw.33703774",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q05",
+   "kind": "answer",
+   "paper_id": "doi:10.22122/jrrs.v9i4.999",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q05",
+   "kind": "answer",
+   "dangling_markers": []
+  },
+  {
+   "question": "Q05",
+   "kind": "insights",
+   "paper_id": "doi:10.1016/j.nanoen.2020.105567",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q05",
+   "kind": "insights",
+   "paper_id": "doi:10.3390/s20123512",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q05",
+   "kind": "insights",
+   "paper_id": "doi:10.1088/1742-6596/1052/1/012113",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q05",
+   "kind": "insights",
+   "paper_id": "doi:10.1177/1045389x17704917",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q05",
+   "kind": "insights",
+   "paper_id": "doi:10.22122/jrrs.v9i4.999",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q05",
+   "kind": "insights",
+   "paper_id": "doi:10.1109/sas.2017.7894038",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q05",
+   "kind": "insights",
+   "paper_id": "doi:10.1088/0964-1726/25/10/10lt01",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q05",
+   "kind": "insights",
+   "dangling_markers": []
+  },
+  {
+   "question": "Q06",
+   "kind": "answer",
+   "paper_id": "doi:10.1109/comst.2017.2691551",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q06",
+   "kind": "answer",
+   "paper_id": "doi:10.1016/j.ymssp.2021.108113",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q06",
+   "kind": "answer",
+   "paper_id": "doi:10.1155/2015/425683",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q06",
+   "kind": "answer",
+   "paper_id": "doi:10.32595/jwncs/v1i4.2025.20",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q06",
+   "kind": "answer",
+   "paper_id": "doi:10.65521/intjournalrecadvengtech.v8i1.4444",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q06",
+   "kind": "answer",
+   "paper_id": "doi:10.1109/seeda-cecnsm.2019.8908531",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q06",
+   "kind": "answer",
+   "paper_id": "doi:10.1109/tc.2013.195",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q06",
+   "kind": "answer",
+   "paper_id": "doi:10.12989/sss.2015.16.4.607",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q06",
+   "kind": "answer",
+   "dangling_markers": []
+  },
+  {
+   "question": "Q06",
+   "kind": "insights",
+   "paper_id": "doi:10.1109/comst.2017.2691551",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q06",
+   "kind": "insights",
+   "paper_id": "doi:10.32595/jwncs/v1i4.2025.20",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q06",
+   "kind": "insights",
+   "paper_id": "doi:10.65521/intjournalrecadvengtech.v8i1.4444",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q06",
+   "kind": "insights",
+   "paper_id": "doi:10.1109/seeda-cecnsm.2019.8908531",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q06",
+   "kind": "insights",
+   "paper_id": "doi:10.1109/tc.2013.195",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q06",
+   "kind": "insights",
+   "paper_id": "doi:10.12989/sss.2015.16.4.607",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q06",
+   "kind": "insights",
+   "paper_id": "doi:10.1117/12.540048",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q06",
+   "kind": "insights",
+   "paper_id": "doi:10.1088/1757-899x/263/5/052015",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q06",
+   "kind": "insights",
+   "dangling_markers": []
+  },
+  {
+   "question": "Q07",
+   "kind": "answer",
+   "paper_id": "doi:10.23919/dsdcps00089.2026.00068",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q07",
+   "kind": "answer",
+   "paper_id": "doi:10.1109/dcas65331.2025.11045471",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q07",
+   "kind": "answer",
+   "paper_id": "doi:10.1109/tbcas.2024.3401858",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q07",
+   "kind": "answer",
+   "paper_id": "doi:10.1007/s13534-024-00391-2",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q07",
+   "kind": "answer",
+   "paper_id": "doi:10.48084/etasr.9589",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q07",
+   "kind": "answer",
+   "paper_id": "doi:10.1109/icsedis68157.2026.11518418",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q07",
+   "kind": "answer",
+   "paper_id": "doi:10.1109/upcon56432.2022.9986397",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q07",
+   "kind": "answer",
+   "paper_id": "doi:10.1109/aicas51828.2021.9458520",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q07",
+   "kind": "answer",
+   "dangling_markers": []
+  },
+  {
+   "question": "Q07",
+   "kind": "insights",
+   "paper_id": "doi:10.23919/dsdcps00089.2026.00068",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q07",
+   "kind": "insights",
+   "paper_id": "doi:10.1109/dcas65331.2025.11045471",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q07",
+   "kind": "insights",
+   "paper_id": "doi:10.1109/tbcas.2024.3401858",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q07",
+   "kind": "insights",
+   "paper_id": "doi:10.1007/s13534-024-00391-2",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q07",
+   "kind": "insights",
+   "paper_id": "doi:10.48084/etasr.9589",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q07",
+   "kind": "insights",
+   "paper_id": "doi:10.1109/icsedis68157.2026.11518418",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q07",
+   "kind": "insights",
+   "paper_id": "doi:10.1109/upcon56432.2022.9986397",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q07",
+   "kind": "insights",
+   "paper_id": "doi:10.1109/aicas51828.2021.9458520",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q07",
+   "kind": "insights",
+   "paper_id": "doi:10.1109/icosec67334.2025.11459700",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q07",
+   "kind": "insights",
+   "paper_id": "doi:10.1109/ssci52147.2023.10372028",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q07",
+   "kind": "insights",
+   "dangling_markers": []
+  },
+  {
+   "question": "Q08",
+   "kind": "answer",
+   "paper_id": "doi:10.1016/s1361-8415(00)00002-5",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q08",
+   "kind": "answer",
+   "paper_id": "doi:10.1109/access.2020.2981400",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q08",
+   "kind": "answer",
+   "paper_id": "doi:10.3233/978-1-60750-906-6-55",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q08",
+   "kind": "answer",
+   "paper_id": "doi:10.1007/bf01418156",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q08",
+   "kind": "answer",
+   "paper_id": "doi:10.1109/tmi.2007.913112",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q08",
+   "kind": "answer",
+   "paper_id": "doi:10.18297/etd/1321",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q08",
+   "kind": "answer",
+   "paper_id": "openalex:W1504604068",
+   "retrieved": true,
+   "resolves": true,
+   "how": "openalex 200"
+  },
+  {
+   "question": "Q08",
+   "kind": "answer",
+   "paper_id": "doi:10.1016/j.cmpb.2019.105244",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q08",
+   "kind": "answer",
+   "dangling_markers": []
+  },
+  {
+   "question": "Q08",
+   "kind": "insights",
+   "paper_id": "doi:10.1016/s1361-8415(00)00002-5",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q08",
+   "kind": "insights",
+   "paper_id": "doi:10.1109/access.2020.2981400",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q08",
+   "kind": "insights",
+   "paper_id": "doi:10.3233/978-1-60750-906-6-55",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q08",
+   "kind": "insights",
+   "paper_id": "doi:10.1109/tmi.2007.913112",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q08",
+   "kind": "insights",
+   "paper_id": "doi:10.18297/etd/1321",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q08",
+   "kind": "insights",
+   "paper_id": "openalex:W1504604068",
+   "retrieved": true,
+   "resolves": true,
+   "how": "openalex 200"
+  },
+  {
+   "question": "Q08",
+   "kind": "insights",
+   "paper_id": "doi:10.1016/j.cmpb.2019.105244",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q08",
+   "kind": "insights",
+   "paper_id": "doi:10.1016/j.media.2008.12.001",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q08",
+   "kind": "insights",
+   "paper_id": "doi:10.1007/s11548-014-1118-5",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q08",
+   "kind": "insights",
+   "dangling_markers": []
+  },
+  {
+   "question": "Q09",
+   "kind": "answer",
+   "paper_id": "doi:10.54254/3029-0880/2024.19215",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q09",
+   "kind": "answer",
+   "paper_id": "doi:10.1109/access.2021.3102647",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q09",
+   "kind": "answer",
+   "paper_id": "doi:10.1007/978-3-032-04339-9_8",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q09",
+   "kind": "answer",
+   "paper_id": "doi:10.1177/13694332251375209",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q09",
+   "kind": "answer",
+   "paper_id": "doi:10.3390/icem18-05387",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q09",
+   "kind": "answer",
+   "paper_id": "doi:10.1007/978-3-031-07650-3_11",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q09",
+   "kind": "answer",
+   "paper_id": "doi:10.2139/ssrn.4661249",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q09",
+   "kind": "answer",
+   "paper_id": "doi:10.3390/buildings13123114",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q09",
+   "kind": "answer",
+   "dangling_markers": []
+  },
+  {
+   "question": "Q09",
+   "kind": "insights",
+   "paper_id": "doi:10.54254/3029-0880/2024.19215",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q09",
+   "kind": "insights",
+   "paper_id": "doi:10.1109/access.2021.3102647",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q09",
+   "kind": "insights",
+   "paper_id": "doi:10.1007/978-3-032-04339-9_8",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q09",
+   "kind": "insights",
+   "paper_id": "doi:10.1177/13694332251375209",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q09",
+   "kind": "insights",
+   "paper_id": "doi:10.3390/icem18-05387",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q09",
+   "kind": "insights",
+   "paper_id": "doi:10.3390/buildings13123114",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q09",
+   "kind": "insights",
+   "paper_id": "doi:10.3390/metrology4010005",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q09",
+   "kind": "insights",
+   "paper_id": "doi:10.3390/electronics13071307",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q09",
+   "kind": "insights",
+   "dangling_markers": []
+  },
+  {
+   "question": "Q10",
+   "kind": "answer",
+   "paper_id": "doi:10.33915/etd.606",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q10",
+   "kind": "answer",
+   "paper_id": "doi:10.1109/itng.2012.150",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q10",
+   "kind": "answer",
+   "paper_id": "doi:10.1049/rpg2.13011",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q10",
+   "kind": "answer",
+   "paper_id": "doi:10.3390/en15062003",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q10",
+   "kind": "answer",
+   "paper_id": "doi:10.1016/j.cosrev.2024.100617",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q10",
+   "kind": "answer",
+   "paper_id": "doi:10.32920/ryerson.14645877",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q10",
+   "kind": "answer",
+   "paper_id": "doi:10.1049/icp.2021.1373",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q10",
+   "kind": "answer",
+   "paper_id": "doi:10.1109/isgteurope.2012.6465859",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q10",
+   "kind": "answer",
+   "dangling_markers": []
+  },
+  {
+   "question": "Q10",
+   "kind": "insights",
+   "paper_id": "doi:10.33915/etd.606",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q10",
+   "kind": "insights",
+   "paper_id": "doi:10.1109/itng.2012.150",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q10",
+   "kind": "insights",
+   "paper_id": "doi:10.1049/rpg2.13011",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q10",
+   "kind": "insights",
+   "paper_id": "doi:10.1016/j.cosrev.2024.100617",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q10",
+   "kind": "insights",
+   "paper_id": "doi:10.32920/ryerson.14645877",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q10",
+   "kind": "insights",
+   "paper_id": "doi:10.1049/icp.2021.1373",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q10",
+   "kind": "insights",
+   "paper_id": "doi:10.1109/isgteurope.2012.6465859",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q10",
+   "kind": "insights",
+   "paper_id": "doi:10.13140/rg.2.1.1759.8881",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q10",
+   "kind": "insights",
+   "paper_id": "doi:10.4236/sgre.2013.42016",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q10",
+   "kind": "insights",
+   "dangling_markers": []
+  },
+  {
+   "question": "Q11",
+   "kind": "answer",
+   "paper_id": "doi:10.5772/28039",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q11",
+   "kind": "answer",
+   "paper_id": "doi:10.2172/10185638",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q11",
+   "kind": "answer",
+   "paper_id": "doi:10.3390/buildings2030300",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q11",
+   "kind": "answer",
+   "paper_id": "doi:10.5281/zenodo.19479683",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q11",
+   "kind": "answer",
+   "paper_id": "openalex:W2896843272",
+   "retrieved": true,
+   "resolves": true,
+   "how": "openalex 200"
+  },
+  {
+   "question": "Q11",
+   "kind": "answer",
+   "paper_id": "openalex:W7217316394",
+   "retrieved": true,
+   "resolves": true,
+   "how": "openalex 200"
+  },
+  {
+   "question": "Q11",
+   "kind": "answer",
+   "paper_id": "doi:10.1061/41171(401)75",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q11",
+   "kind": "answer",
+   "paper_id": "doi:10.1002/eqe.2456",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q11",
+   "kind": "answer",
+   "dangling_markers": []
+  },
+  {
+   "question": "Q11",
+   "kind": "insights",
+   "paper_id": "doi:10.5772/28039",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q11",
+   "kind": "insights",
+   "paper_id": "doi:10.3390/buildings2030300",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q11",
+   "kind": "insights",
+   "paper_id": "doi:10.5281/zenodo.19479683",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q11",
+   "kind": "insights",
+   "paper_id": "openalex:W2896843272",
+   "retrieved": true,
+   "resolves": true,
+   "how": "openalex 200"
+  },
+  {
+   "question": "Q11",
+   "kind": "insights",
+   "paper_id": "openalex:W7217316394",
+   "retrieved": true,
+   "resolves": true,
+   "how": "openalex 200"
+  },
+  {
+   "question": "Q11",
+   "kind": "insights",
+   "paper_id": "doi:10.1061/41171(401)75",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q11",
+   "kind": "insights",
+   "paper_id": "doi:10.1002/eqe.2456",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q11",
+   "kind": "insights",
+   "paper_id": "doi:10.2172/1183763",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q11",
+   "kind": "insights",
+   "dangling_markers": []
+  },
+  {
+   "question": "Q12",
+   "kind": "answer",
+   "paper_id": "doi:10.3390/s21206918",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q12",
+   "kind": "answer",
+   "paper_id": "doi:10.1186/1743-0003-10-91",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q12",
+   "kind": "answer",
+   "paper_id": "doi:10.1016/j.gaitpost.2019.10.039",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q12",
+   "kind": "answer",
+   "paper_id": "doi:10.3390/s21134334",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q12",
+   "kind": "answer",
+   "paper_id": "doi:10.12720/jomb.4.2.139-144",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q12",
+   "kind": "answer",
+   "paper_id": "doi:10.1016/j.gaitpost.2013.05.002",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q12",
+   "kind": "answer",
+   "paper_id": "doi:10.1109/tnsre.2017.2771383",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q12",
+   "kind": "answer",
+   "paper_id": "doi:10.1038/s41598-023-36241-x",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q12",
+   "kind": "answer",
+   "dangling_markers": []
+  },
+  {
+   "question": "Q12",
+   "kind": "insights",
+   "paper_id": "doi:10.3390/s21206918",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q12",
+   "kind": "insights",
+   "paper_id": "doi:10.1186/1743-0003-10-91",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q12",
+   "kind": "insights",
+   "paper_id": "doi:10.1016/j.gaitpost.2019.10.039",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q12",
+   "kind": "insights",
+   "paper_id": "doi:10.3390/s21134334",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q12",
+   "kind": "insights",
+   "paper_id": "doi:10.12720/jomb.4.2.139-144",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q12",
+   "kind": "insights",
+   "paper_id": "doi:10.1016/j.gaitpost.2013.05.002",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q12",
+   "kind": "insights",
+   "paper_id": "doi:10.1109/tnsre.2017.2771383",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q12",
+   "kind": "insights",
+   "paper_id": "doi:10.1038/s41598-023-36241-x",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q12",
+   "kind": "insights",
+   "paper_id": "doi:10.2196/49587",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q12",
+   "kind": "insights",
+   "paper_id": "doi:10.1016/j.ijmedinf.2019.08.006",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q12",
+   "kind": "insights",
+   "dangling_markers": []
+  },
+  {
+   "question": "Q13",
+   "kind": "answer",
+   "paper_id": "doi:10.1016/j.energy.2021.121652",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q13",
+   "kind": "answer",
+   "paper_id": "doi:10.1021/acs.energyfuels.2c04243",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q13",
+   "kind": "answer",
+   "paper_id": "doi:10.1016/j.ijheatmasstransfer.2024.125918",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q13",
+   "kind": "answer",
+   "paper_id": "doi:10.1016/j.rser.2016.05.033",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q13",
+   "kind": "answer",
+   "paper_id": "doi:10.3390/wevj16070346",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q13",
+   "kind": "answer",
+   "paper_id": "doi:10.1002/er.1956",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q13",
+   "kind": "answer",
+   "paper_id": "doi:10.4271/2024-28-0082",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q13",
+   "kind": "answer",
+   "paper_id": "doi:10.1016/j.jtte.2025.06.002",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q13",
+   "kind": "answer",
+   "dangling_markers": []
+  },
+  {
+   "question": "Q13",
+   "kind": "insights",
+   "paper_id": "doi:10.1021/acs.energyfuels.2c04243",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q13",
+   "kind": "insights",
+   "paper_id": "doi:10.1016/j.rser.2016.05.033",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q13",
+   "kind": "insights",
+   "paper_id": "doi:10.3390/wevj16070346",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q13",
+   "kind": "insights",
+   "paper_id": "doi:10.1002/er.1956",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q13",
+   "kind": "insights",
+   "paper_id": "doi:10.4271/2024-28-0082",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q13",
+   "kind": "insights",
+   "paper_id": "doi:10.1016/j.est.2020.101715",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q13",
+   "kind": "insights",
+   "paper_id": "doi:10.1016/j.enconman.2021.113862",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q13",
+   "kind": "insights",
+   "dangling_markers": []
+  },
+  {
+   "question": "Q14",
+   "kind": "answer",
+   "paper_id": "doi:10.3390/app7111157",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q14",
+   "kind": "answer",
+   "paper_id": "doi:10.5006/3454",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q14",
+   "kind": "answer",
+   "paper_id": "doi:10.5281/zenodo.569591",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q14",
+   "kind": "answer",
+   "paper_id": "doi:10.52783/jisem.v10i18s.2895",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q14",
+   "kind": "answer",
+   "paper_id": "doi:10.3390/s22093421",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q14",
+   "kind": "answer",
+   "paper_id": "doi:10.1108/02602281111139995",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q14",
+   "kind": "answer",
+   "paper_id": "doi:10.1117/12.848448",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q14",
+   "kind": "answer",
+   "paper_id": "doi:10.1179/bcj.1995.30.3.209",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q14",
+   "kind": "answer",
+   "dangling_markers": []
+  },
+  {
+   "question": "Q14",
+   "kind": "insights",
+   "paper_id": "doi:10.3390/app7111157",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q14",
+   "kind": "insights",
+   "paper_id": "doi:10.5006/3454",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q14",
+   "kind": "insights",
+   "paper_id": "doi:10.5281/zenodo.569591",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q14",
+   "kind": "insights",
+   "paper_id": "doi:10.52783/jisem.v10i18s.2895",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q14",
+   "kind": "insights",
+   "paper_id": "doi:10.3390/s22093421",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q14",
+   "kind": "insights",
+   "paper_id": "doi:10.1108/02602281111139995",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q14",
+   "kind": "insights",
+   "paper_id": "doi:10.1117/12.848448",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q14",
+   "kind": "insights",
+   "paper_id": "doi:10.1179/bcj.1995.30.3.209",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q14",
+   "kind": "insights",
+   "dangling_markers": []
+  },
+  {
+   "question": "Q15",
+   "kind": "answer",
+   "paper_id": "doi:10.1109/indiancc.2019.8715555",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q15",
+   "kind": "answer",
+   "paper_id": "doi:10.18517/ijaseit.8.2.4960",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q15",
+   "kind": "answer",
+   "paper_id": "doi:10.1145/2838944.2838961",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q15",
+   "kind": "answer",
+   "paper_id": "doi:10.3389/fnbot.2019.00067",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q15",
+   "kind": "answer",
+   "paper_id": "doi:10.1109/icmira.2013.65",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q15",
+   "kind": "answer",
+   "paper_id": "doi:10.1109/biorob49111.2020.9224328",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q15",
+   "kind": "answer",
+   "paper_id": "doi:10.3390/s21134372",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q15",
+   "kind": "answer",
+   "paper_id": "doi:10.1007/s12541-025-01274-x",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q15",
+   "kind": "answer",
+   "dangling_markers": []
+  },
+  {
+   "question": "Q15",
+   "kind": "insights",
+   "paper_id": "doi:10.1109/indiancc.2019.8715555",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q15",
+   "kind": "insights",
+   "paper_id": "doi:10.18517/ijaseit.8.2.4960",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q15",
+   "kind": "insights",
+   "paper_id": "doi:10.1145/2838944.2838961",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q15",
+   "kind": "insights",
+   "paper_id": "doi:10.3389/fnbot.2019.00067",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q15",
+   "kind": "insights",
+   "paper_id": "doi:10.1109/icmira.2013.65",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q15",
+   "kind": "insights",
+   "paper_id": "doi:10.1109/biorob49111.2020.9224328",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q15",
+   "kind": "insights",
+   "paper_id": "doi:10.3390/s21134372",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q15",
+   "kind": "insights",
+   "paper_id": "doi:10.1109/icorr.2017.8009221",
+   "retrieved": true,
+   "resolves": true,
+   "how": "doi 200"
+  },
+  {
+   "question": "Q15",
+   "kind": "insights",
+   "dangling_markers": []
+  }
+ ],
+ "metrics": [
+  {
+   "question": "Q01",
+   "paper_id": "doi:10.7190/shu-thesis-00223",
+   "shown": 4,
+   "shown_fetched_at": "2026-12-20T02:34:26.181248Z",
+   "openalex_now": 4,
+   "match": true
+  },
+  {
+   "question": "Q01",
+   "paper_id": "doi:10.12913/22998624/211667",
+   "shown": 0,
+   "shown_fetched_at": "2026-12-20T02:34:26.181248Z",
+   "openalex_now": 0,
+   "match": true
+  },
+  {
+   "question": "Q02",
+   "paper_id": "doi:10.1080/15732479.2020.1750041",
+   "shown": 5,
+   "shown_fetched_at": "2026-12-20T02:35:55.998359Z",
+   "openalex_now": 5,
+   "match": true
+  },
+  {
+   "question": "Q02",
+   "paper_id": "doi:10.1149/ma2024-01181235mtgabs",
+   "shown": 0,
+   "shown_fetched_at": "2026-12-20T02:35:55.998359Z",
+   "openalex_now": 0,
+   "match": true
+  },
+  {
+   "question": "Q04",
+   "paper_id": "doi:10.3390/met15030333",
+   "shown": 13,
+   "shown_fetched_at": "2026-12-20T02:37:59.561466Z",
+   "openalex_now": 13,
+   "match": true
+  },
+  {
+   "question": "Q05",
+   "paper_id": "doi:10.1016/j.energy.2019.116140",
+   "shown": 117,
+   "shown_fetched_at": "2026-12-20T02:38:56.753065Z",
+   "openalex_now": 117,
+   "match": true
+  },
+  {
+   "question": "Q05",
+   "paper_id": "doi:10.1016/j.nanoen.2020.105567",
+   "shown": 1694,
+   "shown_fetched_at": "2026-12-20T02:38:56.753065Z",
+   "openalex_now": 1694,
+   "match": true
+  },
+  {
+   "question": "Q06",
+   "paper_id": "doi:10.1109/comst.2017.2691551",
+   "shown": 602,
+   "shown_fetched_at": "2026-12-20T02:39:43.505029Z",
+   "openalex_now": 602,
+   "match": true
+  },
+  {
+   "question": "Q06",
+   "paper_id": "doi:10.1016/j.ymssp.2021.108113",
+   "shown": 411,
+   "shown_fetched_at": "2026-12-20T02:39:43.505029Z",
+   "openalex_now": 411,
+   "match": true
+  },
+  {
+   "question": "Q07",
+   "paper_id": "doi:10.23919/dsdcps00089.2026.00068",
+   "shown": 0,
+   "shown_fetched_at": "2026-12-20T02:40:30.380592Z",
+   "openalex_now": 0,
+   "match": true
+  },
+  {
+   "question": "Q07",
+   "paper_id": "doi:10.1109/dcas65331.2025.11045471",
+   "shown": 3,
+   "shown_fetched_at": "2026-12-20T02:40:30.380592Z",
+   "openalex_now": 3,
+   "match": true
+  },
+  {
+   "question": "Q08",
+   "paper_id": "doi:10.1016/s1361-8415(00)00002-5",
+   "shown": 116,
+   "shown_fetched_at": "2026-12-20T02:41:30.185945Z",
+   "openalex_now": 116,
+   "match": true
+  },
+  {
+   "question": "Q08",
+   "paper_id": "doi:10.1109/access.2020.2981400",
+   "shown": 50,
+   "shown_fetched_at": "2026-12-20T02:41:30.185945Z",
+   "openalex_now": 50,
+   "match": true
+  },
+  {
+   "question": "Q09",
+   "paper_id": "doi:10.54254/3029-0880/2024.19215",
+   "shown": 4,
+   "shown_fetched_at": "2026-12-20T02:42:23.351259Z",
+   "openalex_now": 4,
+   "match": true
+  },
+  {
+   "question": "Q09",
+   "paper_id": "doi:10.1109/access.2021.3102647",
+   "shown": 135,
+   "shown_fetched_at": "2026-12-20T02:42:23.351259Z",
+   "openalex_now": 135,
+   "match": true
+  },
+  {
+   "question": "Q10",
+   "paper_id": "doi:10.33915/etd.606",
+   "shown": 5,
+   "shown_fetched_at": "2026-12-20T02:43:15.212082Z",
+   "openalex_now": 5,
+   "match": true
+  },
+  {
+   "question": "Q10",
+   "paper_id": "doi:10.1109/itng.2012.150",
+   "shown": 68,
+   "shown_fetched_at": "2026-12-20T02:43:15.212082Z",
+   "openalex_now": 68,
+   "match": true
+  },
+  {
+   "question": "Q11",
+   "paper_id": "doi:10.5772/28039",
+   "shown": 14,
+   "shown_fetched_at": "2026-12-20T02:44:06.278750Z",
+   "openalex_now": 14,
+   "match": true
+  },
+  {
+   "question": "Q11",
+   "paper_id": "doi:10.2172/10185638",
+   "shown": 2,
+   "shown_fetched_at": "2026-12-20T02:44:06.278750Z",
+   "openalex_now": 2,
+   "match": true
+  },
+  {
+   "question": "Q12",
+   "paper_id": "doi:10.3390/s21206918",
+   "shown": 109,
+   "shown_fetched_at": "2026-12-20T02:44:56.781992Z",
+   "openalex_now": 109,
+   "match": true
+  }
+ ]
+}

@@ -1,0 +1,303 @@
+{
+ "scores": {
+  "questions": 15,
+  "precision_at_10_mean": 0.887,
+  "precision_at_10_median": 1.0,
+  "queries_with_5_relevant_in_top10": 14,
+  "summary_accuracy": "27/27",
+  "summaries_refused_no_abstract": 3,
+  "cross_field_queries": "14/15",
+  "multi_field_papers_share": 0.727,
+  "citations_checked": 248,
+  "citations_resolve": 248,
+  "citations_from_retrieved_papers": 248,
+  "dangling_citation_markers": 0,
+  "metric_exact_match": "20/20",
+  "source_calls_ok": "57/60",
+  "search_seconds_median": 19.9,
+  "search_plus_answer_seconds_median": 32.5,
+  "manual_minutes_estimate_median": 104.6,
+  "time_saved_share_estimate": 0.995
+ },
+ "per_question": [
+  {
+   "id": "Q01",
+   "q": "How can vibration sensors detect early bone fractures?",
+   "precision_at_10": 1.0,
+   "fields_in_top10": [
+    "civil",
+    "electrical",
+    "health_care",
+    "mechanical"
+   ],
+   "multi_field_papers_in_top10": 10,
+   "insight_connections": 4,
+   "cross_field": true,
+   "sources_ok": 3,
+   "records": 96,
+   "search_seconds": 50.2,
+   "answer_seconds": 14.15,
+   "manual_minutes_estimate": 92.0,
+   "quillverge_seconds": 64.3
+  },
+  {
+   "id": "Q02",
+   "q": "material degradation in bridges",
+   "precision_at_10": 0.9,
+   "fields_in_top10": [
+    "civil",
+    "health_care",
+    "mechanical"
+   ],
+   "multi_field_papers_in_top10": 5,
+   "insight_connections": 3,
+   "cross_field": true,
+   "sources_ok": 4,
+   "records": 126,
+   "search_seconds": 29.9,
+   "answer_seconds": 12.69,
+   "manual_minutes_estimate": 121.5,
+   "quillverge_seconds": 42.5
+  },
+  {
+   "id": "Q03",
+   "q": "What methods from robotics could improve prosthetic grip control?",
+   "precision_at_10": 1.0,
+   "fields_in_top10": [
+    "electrical",
+    "health_care",
+    "mechanical"
+   ],
+   "multi_field_papers_in_top10": 10,
+   "insight_connections": 3,
+   "cross_field": true,
+   "sources_ok": 4,
+   "records": 125,
+   "search_seconds": 20.8,
+   "answer_seconds": 11.8,
+   "manual_minutes_estimate": 120.9,
+   "quillverge_seconds": 32.6
+  },
+  {
+   "id": "Q04",
+   "q": "Fatigue failure prediction for orthopaedic implants",
+   "precision_at_10": 0.9,
+   "fields_in_top10": [
+    "health_care",
+    "mechanical"
+   ],
+   "multi_field_papers_in_top10": 9,
+   "insight_connections": 4,
+   "cross_field": true,
+   "sources_ok": 4,
+   "records": 117,
+   "search_seconds": 19.9,
+   "answer_seconds": 15.36,
+   "manual_minutes_estimate": 116.2,
+   "quillverge_seconds": 35.3
+  },
+  {
+   "id": "Q05",
+   "q": "Piezoelectric energy harvesting from human walking",
+   "precision_at_10": 0.7,
+   "fields_in_top10": [
+    "civil",
+    "electrical",
+    "health_care",
+    "mechanical"
+   ],
+   "multi_field_papers_in_top10": 10,
+   "insight_connections": 3,
+   "cross_field": true,
+   "sources_ok": 3,
+   "records": 75,
+   "search_seconds": 22.3,
+   "answer_seconds": 10.23,
+   "manual_minutes_estimate": 79.8,
+   "quillverge_seconds": 32.5
+  },
+  {
+   "id": "Q06",
+   "q": "Structural health monitoring of buildings with wireless sensor networks",
+   "precision_at_10": 1.0,
+   "fields_in_top10": [
+    "civil",
+    "electrical",
+    "mechanical"
+   ],
+   "multi_field_papers_in_top10": 10,
+   "insight_connections": 4,
+   "cross_field": true,
+   "sources_ok": 4,
+   "records": 82,
+   "search_seconds": 17.5,
+   "answer_seconds": 12.54,
+   "manual_minutes_estimate": 95.8,
+   "quillverge_seconds": 30.0
+  },
+  {
+   "id": "Q07",
+   "q": "Machine learning for ECG arrhythmia detection on low-power wearable hardware",
+   "precision_at_10": 0.9,
+   "fields_in_top10": [
+    "electrical",
+    "health_care"
+   ],
+   "multi_field_papers_in_top10": 5,
+   "insight_connections": 4,
+   "cross_field": true,
+   "sources_ok": 4,
+   "records": 77,
+   "search_seconds": 19.2,
+   "answer_seconds": 13.55,
+   "manual_minutes_estimate": 92.9,
+   "quillverge_seconds": 32.7
+  },
+  {
+   "id": "Q08",
+   "q": "Finite element modelling of soft tissue for surgical simulation",
+   "precision_at_10": 1.0,
+   "fields_in_top10": [
+    "health_care",
+    "mechanical"
+   ],
+   "multi_field_papers_in_top10": 9,
+   "insight_connections": 3,
+   "cross_field": true,
+   "sources_ok": 4,
+   "records": 103,
+   "search_seconds": 17.8,
+   "answer_seconds": 13.19,
+   "manual_minutes_estimate": 108.1,
+   "quillverge_seconds": 31.0
+  },
+  {
+   "id": "Q09",
+   "q": "Concrete crack detection with deep learning and drones",
+   "precision_at_10": 1.0,
+   "fields_in_top10": [
+    "civil"
+   ],
+   "multi_field_papers_in_top10": 0,
+   "insight_connections": 3,
+   "cross_field": false,
+   "sources_ok": 4,
+   "records": 71,
+   "search_seconds": 16.9,
+   "answer_seconds": 11.22,
+   "manual_minutes_estimate": 89.4,
+   "quillverge_seconds": 28.1
+  },
+  {
+   "id": "Q10",
+   "q": "Smart grid demand response for hospitals",
+   "precision_at_10": 0.1,
+   "fields_in_top10": [
+    "civil",
+    "electrical",
+    "health_care"
+   ],
+   "multi_field_papers_in_top10": 3,
+   "insight_connections": 3,
+   "cross_field": true,
+   "sources_ok": 4,
+   "records": 97,
+   "search_seconds": 19.5,
+   "answer_seconds": 11.98,
+   "manual_minutes_estimate": 104.6,
+   "quillverge_seconds": 31.5
+  },
+  {
+   "id": "Q11",
+   "q": "Seismic base isolation methods applied to protect medical equipment",
+   "precision_at_10": 0.8,
+   "fields_in_top10": [
+    "civil",
+    "health_care"
+   ],
+   "multi_field_papers_in_top10": 2,
+   "insight_connections": 3,
+   "cross_field": true,
+   "sources_ok": 4,
+   "records": 86,
+   "search_seconds": 21.1,
+   "answer_seconds": 13.5,
+   "manual_minutes_estimate": 98.2,
+   "quillverge_seconds": 34.6
+  },
+  {
+   "id": "Q12",
+   "q": "Gait analysis with inertial sensors for fall risk in elderly people",
+   "precision_at_10": 1.0,
+   "fields_in_top10": [
+    "electrical",
+    "health_care"
+   ],
+   "multi_field_papers_in_top10": 7,
+   "insight_connections": 4,
+   "cross_field": true,
+   "sources_ok": 3,
+   "records": 91,
+   "search_seconds": 23.0,
+   "answer_seconds": 12.33,
+   "manual_minutes_estimate": 89.1,
+   "quillverge_seconds": 35.3
+  },
+  {
+   "id": "Q13",
+   "q": "Thermal management of lithium-ion batteries in electric vehicles",
+   "precision_at_10": 1.0,
+   "fields_in_top10": [
+    "electrical",
+    "mechanical"
+   ],
+   "multi_field_papers_in_top10": 9,
+   "insight_connections": 3,
+   "cross_field": true,
+   "sources_ok": 4,
+   "records": 105,
+   "search_seconds": 17.7,
+   "answer_seconds": 10.43,
+   "manual_minutes_estimate": 109.2,
+   "quillverge_seconds": 28.1
+  },
+  {
+   "id": "Q14",
+   "q": "Corrosion monitoring of steel reinforcement using electrochemical sensors",
+   "precision_at_10": 1.0,
+   "fields_in_top10": [
+    "civil",
+    "electrical",
+    "mechanical"
+   ],
+   "multi_field_papers_in_top10": 10,
+   "insight_connections": 3,
+   "cross_field": true,
+   "sources_ok": 4,
+   "records": 108,
+   "search_seconds": 19.8,
+   "answer_seconds": 11.69,
+   "manual_minutes_estimate": 111.0,
+   "quillverge_seconds": 31.5
+  },
+  {
+   "id": "Q15",
+   "q": "Exoskeleton control using EMG signals for stroke rehabilitation",
+   "precision_at_10": 1.0,
+   "fields_in_top10": [
+    "electrical",
+    "health_care",
+    "mechanical"
+   ],
+   "multi_field_papers_in_top10": 10,
+   "insight_connections": 4,
+   "cross_field": true,
+   "sources_ok": 4,
+   "records": 106,
+   "search_seconds": 21.5,
+   "answer_seconds": 10.8,
+   "manual_minutes_estimate": 109.8,
+   "quillverge_seconds": 32.3
+  }
+ ]
+}
