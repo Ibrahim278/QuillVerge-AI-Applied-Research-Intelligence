@@ -27,7 +27,7 @@ export function ChartCard({ title, note, legend = [], exportName, children }: Pr
   }
 
   return (
-    <section className="rounded-xl border border-gray-200 bg-white p-4" aria-label={title}>
+    <section className="min-w-0 rounded-xl border border-gray-200 bg-white p-4" aria-label={title}>
       <div className="flex flex-wrap items-start justify-between gap-2">
         <h2 className="text-base font-semibold text-gray-900">{title}</h2>
         {exportName && (

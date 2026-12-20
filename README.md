@@ -398,10 +398,10 @@ The initial idea builds on an open-source, MIT-licensed "AI Research Agent" prot
 | Member | Role | Main contributions |
 |---|---|---|
 | **Ibrahim Irfan** ([@Ibrahim278](https://github.com/Ibrahim278)) | Team lead, AI and full stack | PRD, roadmap and architecture; the Claude layer (cited answers, summaries, AI reviews); deployment on Vercel and Render |
-| **Ali Raza** | Backend and data sources | Source connectors (OpenAlex, Semantic Scholar, arXiv, PubMed, IEEE Xplore); duplicate merging, rate limits and caching; citation network, reviews and share-link APIs |
-| **Fizza Fatima** | Frontend engineer | Search, Results, Paper, Library and Compare pages; search history, share links, citation export, dark mode and the PDF report |
-| **Hania Batool** | AI and retrieval engineer | Per-field query expansion and embedding rerank; term translation, Insights, the Assistant chat and the "Ask QuillVerge" chatbot |
-| **Noor Fatima** | UI/UX and visual design | Logo and logo-matched theme; Analytics charts; citation network map; landing page |
+| **Ali Raza** ([@alirazakk0985](https://github.com/alirazakk0985)) | Backend and data sources | Source connectors (OpenAlex, Semantic Scholar, arXiv, PubMed, IEEE Xplore); duplicate merging, rate limits and caching; citation network, reviews and share-link APIs |
+| **Fizza Fatima** ([@fizzafatima777](https://github.com/fizzafatima777)) | Frontend engineer | Search, Results, Paper, Library and Compare pages; search history, share links, citation export, dark mode and the PDF report |
+| **Hania Batool** ([@RosiRoses](https://github.com/RosiRoses)) | AI and retrieval engineer | Per-field query expansion and embedding rerank; term translation, Insights, the Assistant chat and the "Ask QuillVerge" chatbot |
+| **Noor Fatima** ([@noorfatima077](https://github.com/noorfatima077)) | UI/UX and visual design | Logo and logo-matched theme; Analytics charts; citation network map; landing page |
 | **Dua Farooq** | QA, evaluation and docs | Backend and frontend tests; evaluation plan and live checks; README, session log, slides and demo script |
 
 ## License

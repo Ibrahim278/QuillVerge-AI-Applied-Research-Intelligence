@@ -35,7 +35,7 @@ export function SearchForm({ size = 'md', showExamples = true, showFields = fals
     search(query)
   }
 
-  const pad = size === 'lg' ? 'px-5 py-3 text-lg' : 'px-4 py-2'
+  const pad = size === 'lg' ? 'px-4 py-3 text-base sm:px-5 sm:text-lg' : 'px-4 py-2'
 
   return (
     <div>
@@ -52,7 +52,7 @@ export function SearchForm({ size = 'md', showExamples = true, showFields = fals
         />
         <button
           type="submit"
-          className={`rounded-lg bg-brand-600 font-medium text-white shadow-sm hover:bg-brand-700 ${pad}`}
+          className={`shrink-0 rounded-lg bg-brand-600 font-medium text-white shadow-sm hover:bg-brand-700 ${pad}`}
         >
           Search
         </button>

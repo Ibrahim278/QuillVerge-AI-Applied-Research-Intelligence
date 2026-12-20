@@ -1,4 +1,4 @@
-import { useMemo } from 'react'
+import { useMemo, useState } from 'react'
 import { Link, useSearchParams } from 'react-router'
 import { answerPaperIds as topIds, useSearch, useSharedSearch } from '../api/hooks'
 import { pagePath, readSearchParams, SORTS } from '../api/searchParams'
@@ -27,6 +27,7 @@ function groupByField(results: SearchResult[]): [Discipline, SearchResult[]][] {
 export default function ResultsPage() {
   const [params, setParams] = useSearchParams()
   const search = useMemo(() => readSearchParams(params), [params])
+  const [filtersOpen, setFiltersOpen] = useState(false)
   const view = params.get('view') === 'list' ? 'list' : 'fields'
   const shareId = params.get('s')
   const share = useSharedSearch(shareId, search)
@@ -83,8 +84,22 @@ export default function ResultsPage() {
         <p className="mt-2 text-sm text-gray-600">This shared link has expired, so the search is running again.</p>
       )}
 
+      <button
+        type="button"
+        onClick={() => setFiltersOpen((o) => !o)}
+        aria-expanded={filtersOpen}
+        aria-controls="result-filters"
+        className="mt-4 rounded-md border border-gray-300 bg-white px-3 py-1 text-sm text-gray-700 hover:bg-gray-50 lg:hidden"
+      >
+        {filtersOpen ? 'Hide filters' : 'Filters and sort'}
+      </button>
+
       <div className="mt-6 grid gap-6 lg:grid-cols-[260px_1fr]">
-        <aside className="space-y-5 text-sm" aria-label="Filters">
+        <aside
+          id="result-filters"
+          className={`space-y-5 text-sm lg:block ${filtersOpen ? '' : 'hidden'}`}
+          aria-label="Filters"
+        >
           <div>
             <h2 className="mb-2 font-medium text-gray-800">Fields</h2>
             <DisciplinePicker
@@ -154,7 +169,7 @@ export default function ResultsPage() {
           </label>
         </aside>
 
-        <div>
+        <div className="min-w-0">
           <div className="flex flex-wrap items-center justify-between gap-3">
             {data ? (
               <div className="space-y-1">

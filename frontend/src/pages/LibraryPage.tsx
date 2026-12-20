@@ -151,7 +151,7 @@ export default function LibraryPage() {
           </form>
         </aside>
 
-        <div>
+        <div className="min-w-0">
           <CollectionHeader key={current.id} collection={current} onDeleted={() => setParams({}, { replace: true })} />
           {current.papers.length === 0 ? (
             <p className="mt-6 rounded-lg border border-dashed border-gray-300 p-6 text-center text-gray-500">

@@ -15,7 +15,7 @@ A running record of the work sessions on QuillVerge AI: what was decided, what c
 
 ---
 
-## Session 21: Evaluation run on the live app (2026-12-20)
+## Session 22: Evaluation run on the live app (2026-12-20)
 
 **Goal:** Ibrahim asked for an evaluation check, documented. Run 15 cross-field questions against the live app and score them against the PRD section 11 targets.
 **Decisions:**
@@ -32,6 +32,22 @@ A running record of the work sessions on QuillVerge AI: what was decided, what c
 2. Tighten the field keyword rules (bone vibration papers tagged Civil; drone crack detection tagged only Civil).
 3. Run the 5-user usability test.
 
+## Session 21: Phone layout check and fixes (2026-12-20)
+
+**Goal:** Ibrahim asked to check the phone layout and fix it if needed.
+**Decisions:**
+- Every page was checked at 320 px and 375 px wide with a real search, saved papers and the Compare view. Six problems were found; all are fixed. Wider screens look the same as before.
+- On phones the top links move into a menu button, because only 4 of the 10 links fit and the rest were hidden off-screen with no hint.
+**Changes:**
+- Header: menu button below 768 px (2-column list of all pages, closes after you pick one); the name shows next to the logo.
+- Landing: the Search button no longer gets cut off ("Sea").
+- Results: filters and sort fold behind a "Filters and sort" button on phones, so results start on the first screen.
+- Analytics, Assistant, Library: cards no longer push the page sideways (long venue names, long DOI links).
+- PDF report: no sideways scroll on phones (Fields column hidden on small screens only, long reference links wrap). The printed PDF keeps every column.
+- Footer leaves room for the chat button.
+- Two new frontend tests (phone menu, filter toggle).
+**Open questions / next steps:** check on a real phone after deploy.
+
 ## Session 20: Submission slides, team roles and future work (2026-12-20)
 
 **Goal:** Ibrahim asked to update the README with a Future work section, and to update the slides: roles and contributions for the 6-member team, a links slide ("Feel free to check the code at" the repo, "Check the Live App at" the site) and a thank-you slide last.
@@ -42,7 +58,8 @@ A running record of the work sessions on QuillVerge AI: what was decided, what c
 **Changes:**
 - Deck rebuilt from 9 to 14 slides (project files `presentations/QuillVerge-NeuralAI.pptx` and its source script; the old versions are kept as `-v1`). New slides: team roles, what we built, live screenshots, contributions, future work, code and live-app links. Tech stack and diagram updated (Claude Opus 5.5, fastembed, Vercel and Render, five sources). Speaker notes run about 7 minutes.
 - README: "What works today" covers every shipped feature, a new Future work section, and a Team table with roles and contributions.
-**Open questions / next steps:** confirm the roles; run the evaluation; record the demo video.
+- Ibrahim kept the proposed roles (PR 45 merged) and then gave GitHub profiles for Ali, Fizza, Hania and Noor, now linked in the README Team table (PR 46).
+**Open questions / next steps:** run the evaluation; record the demo video; GitHub profile for Dua Farooq if wanted.
 
 ## Session 19: Live check and Semantic Scholar key (2026-12-20)
 

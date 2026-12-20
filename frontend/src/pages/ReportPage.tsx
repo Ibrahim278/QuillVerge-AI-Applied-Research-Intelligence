@@ -75,10 +75,10 @@ function PaperRow({ r, n }: { r: SearchResult; n: number }) {
         </div>
       </td>
       <td className="py-2 pr-3 whitespace-nowrap">{r.paper.year ?? 'n.d.'}</td>
-      <td className="py-2 pr-3 text-xs">
+      <td className="hidden py-2 pr-3 text-xs sm:table-cell print:table-cell">
         {r.paper.disciplines.map((d) => DISCIPLINE_LABELS[d]).join(', ') || 'Other'}
       </td>
-      <td className="py-2 text-xs whitespace-nowrap">
+      <td className="py-2 text-xs sm:whitespace-nowrap">
         {m && m.citation_count !== null ? (
           <>
             <span className="font-semibold">{m.citation_count}</span>
@@ -149,7 +149,7 @@ export default function ReportPage() {
         In the print window, choose “Save as PDF” as the destination.
       </p>
 
-      <article aria-label="Search report" className="rounded-xl border border-gray-200 bg-white p-8 [print-color-adjust:exact] print:border-0 print:p-0">
+      <article aria-label="Search report" className="rounded-xl border border-gray-200 bg-white p-4 sm:p-8 [print-color-adjust:exact] print:border-0 print:p-0">
         <header className="flex items-start gap-4 border-b border-gray-200 pb-4">
           <Logo className="h-12 w-12 shrink-0" />
           <div>
@@ -236,13 +236,14 @@ export default function ReportPage() {
               <p className="text-xs text-gray-500">
                 Ranked by relevance. Citation counts as reported by the named source on the date shown.
               </p>
+              <div className="overflow-x-auto print:overflow-visible">
               <table className="mt-2 w-full text-left text-sm">
                 <thead className="text-xs text-gray-500">
                   <tr>
                     <th className="py-1 pr-2 font-medium">#</th>
                     <th className="py-1 pr-3 font-medium">Paper</th>
                     <th className="py-1 pr-3 font-medium">Year</th>
-                    <th className="py-1 pr-3 font-medium">Fields</th>
+                    <th className="hidden py-1 pr-3 font-medium sm:table-cell print:table-cell">Fields</th>
                     <th className="py-1 font-medium">Citations</th>
                   </tr>
                 </thead>
@@ -252,11 +253,12 @@ export default function ReportPage() {
                   ))}
                 </tbody>
               </table>
+              </div>
             </section>
 
             <section className="mt-6">
               <h2 className="text-lg font-semibold text-gray-900">References ({STYLE_LABELS[style]})</h2>
-              <ol className="mt-2 list-decimal space-y-1 pl-6 text-xs text-gray-800">
+              <ol className="mt-2 list-decimal space-y-1 pl-6 text-xs [overflow-wrap:anywhere] text-gray-800">
                 {top.map((r) => (
                   <li key={r.paper.id} className="break-inside-avoid">
                     {formatCitation(r.paper, style).replace(/^\[\d+\]\s*/, '')}

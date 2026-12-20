@@ -53,7 +53,7 @@ function Chat({ papers, sourceKey }: { papers: SearchResult[]; sourceKey: string
 
   return (
     <div key={sourceKey} className="mt-6 grid gap-6 lg:grid-cols-[1fr_300px]">
-      <div className="flex min-h-[420px] flex-col rounded-xl border border-gray-200 bg-white">
+      <div className="flex min-h-[420px] min-w-0 flex-col rounded-xl border border-gray-200 bg-white">
         <div className="flex items-center justify-between gap-2 border-b border-gray-100 px-4 py-2">
           <p className="text-sm text-gray-600">Answers come only from the {papers.length} papers listed here.</p>
           <AiLabel />
@@ -128,7 +128,7 @@ function Chat({ papers, sourceKey }: { papers: SearchResult[]; sourceKey: string
           )}
         </form>
       </div>
-      <aside aria-label="Papers in this chat" className="rounded-xl border border-gray-200 bg-white p-4 text-sm">
+      <aside aria-label="Papers in this chat" className="min-w-0 rounded-xl border border-gray-200 bg-white p-4 text-sm">
         <h2 className="font-semibold text-gray-900">Papers in this chat</h2>
         <ol className="mt-2 space-y-2">
           {papers.map((p, i) => (
