@@ -15,6 +15,23 @@ A running record of the work sessions on QuillVerge AI: what was decided, what c
 
 ---
 
+## Session 22: Evaluation run on the live app (2026-12-20)
+
+**Goal:** Ibrahim asked for an evaluation check, documented. Run 15 cross-field questions against the live app and score them against the PRD section 11 targets.
+**Decisions:**
+- 15 questions (the roadmap allowed 10 to 20), 3 from the PRD user stories, all spanning two or three fields.
+- Relevance labelled by Claude Code from titles and abstracts, with a written rule per question; borderline papers count as not relevant.
+- Time saved uses the app's own F25 model (an estimate), not a timed user study.
+**Changes:**
+- `eval/questions/questions.json`, `eval/scripts/` (run, citation check, scoring) and the run's raw data, labels and scores in `eval/results/`.
+- `docs/EVALUATION.md` (full report), README Evaluation section, PRD section 11 note, `eval/README.md`.
+- Pitch deck slide 10 now shows the measured numbers (project files, not in git).
+**Results:** precision@10 0.89; summaries 27/27 correct; cross-field 14/15; citations 248/248 resolve and come from retrieved papers; citation counts 20/20 match OpenAlex; estimated time saved about 99% (33 s vs. about 105 min).
+**Open questions / next steps:**
+1. Fix the weakest question ("smart grid demand response for hospitals", precision 0.1): the results drift to general smart-grid papers.
+2. Tighten the field keyword rules (bone vibration papers tagged Civil; drone crack detection tagged only Civil).
+3. Run the 5-user usability test.
+
 ## Session 21: Phone layout check and fixes (2026-12-20)
 
 **Goal:** Ibrahim asked to check the phone layout and fix it if needed.
