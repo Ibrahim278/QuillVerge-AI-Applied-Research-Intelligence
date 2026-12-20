@@ -6,6 +6,7 @@ export const SOURCE_LABELS: Record<Source, string> = {
   arxiv: 'arXiv',
   pubmed: 'PubMed',
   ieee_xplore: 'IEEE Xplore',
+  scopus: 'Scopus',
   openreview: 'OpenReview',
 }
 

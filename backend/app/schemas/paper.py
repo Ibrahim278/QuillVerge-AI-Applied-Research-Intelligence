@@ -24,6 +24,7 @@ class Source(str, Enum):
     ARXIV = "arxiv"
     PUBMED = "pubmed"
     IEEE_XPLORE = "ieee_xplore"
+    SCOPUS = "scopus"
     OPENREVIEW = "openreview"
 
 

@@ -20,7 +20,7 @@ const STEPS = [
   },
   {
     title: 'Search four fields at once',
-    text: 'It queries OpenAlex, Semantic Scholar, arXiv, PubMed and IEEE Xplore together and groups the papers by discipline.',
+    text: 'It queries OpenAlex, Semantic Scholar, arXiv, PubMed, IEEE Xplore and Scopus together and groups the papers by discipline.',
   },
   {
     title: 'Understand and judge',
@@ -55,7 +55,7 @@ const FEATURES = [
   },
 ]
 
-const SOURCES = ['OpenAlex', 'Semantic Scholar', 'arXiv', 'PubMed', 'IEEE Xplore']
+const SOURCES = ['OpenAlex', 'Semantic Scholar', 'arXiv', 'PubMed', 'IEEE Xplore', 'Scopus']
 
 export default function LandingPage() {
   return (

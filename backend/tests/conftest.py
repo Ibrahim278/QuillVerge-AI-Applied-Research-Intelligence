@@ -10,7 +10,7 @@ from app.llm.client import get_llm
 from app.retrieval import rerank
 from app.retrieval.embeddings import get_embedder
 from app.reviews import ai_review, public
-from app.sources import aggregate, arxiv, ieee_xplore, lookup, openalex, pubmed, semantic_scholar
+from app.sources import aggregate, arxiv, ieee_xplore, lookup, openalex, pubmed, scopus, semantic_scholar
 
 
 @pytest.fixture(autouse=True)
@@ -20,7 +20,8 @@ def _offline_env(monkeypatch, tmp_path):
     monkeypatch.setenv("SEMANTIC_RERANK", "false")  # no model download in tests
     monkeypatch.setenv("DATABASE_URL", f"sqlite:///{tmp_path}/test.sqlite3")  # fresh DB per test
     monkeypatch.setenv("IEEE_XPLORE_API_KEY", "")  # off unless a test turns it on
-    for module in (arxiv, pubmed, semantic_scholar, openalex, ieee_xplore):  # no rate-limit waits in tests
+    monkeypatch.setenv("SCOPUS_API_KEY", "")
+    for module in (arxiv, pubmed, semantic_scholar, openalex, ieee_xplore, scopus):  # no rate-limit waits in tests
         monkeypatch.setattr(module._limiter, "interval", 0)
     monkeypatch.setattr(semantic_scholar, "RETRY_DELAY", 0)
     monkeypatch.setattr(openalex, "MAX_RETRY_WAIT", 0)

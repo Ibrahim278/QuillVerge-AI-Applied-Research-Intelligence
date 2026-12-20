@@ -26,7 +26,7 @@ PAGES: dict[str, tuple[str, str]] = {
 EXTRA_GUIDE = """- A paper's page (open any result) has: an AI summary, metrics with their source and fetch time,
   citations per year, human and AI reviews, "Explain terms" for readers from another field,
   "Cite" (APA, IEEE, Vancouver, BibTeX) and "Save" to the Library.
-- Data comes from OpenAlex, Semantic Scholar, arXiv, PubMed and IEEE Xplore (when its key is set).
+- Data comes from OpenAlex, Semantic Scholar, arXiv, PubMed, and IEEE Xplore and Scopus (each when its key is set).
   Google Scholar and ResearchGate have no public API, so Results and paper pages link out to them
   instead. AI content is always labelled.
 - Results has "Share" (a link that opens the same results and answer for anyone) and "PDF report".

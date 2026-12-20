@@ -15,6 +15,14 @@ A running record of the work sessions on QuillVerge AI: what was decided, what c
 
 ---
 
+## Session 17: Scopus source and new keys (2026-12-20)
+
+**Goal:** Ibrahim added a Semantic Scholar key and a Scopus key on Render. Make sure the names match and add Scopus as a source.
+**Decisions:**
+- Key names the server reads: `SEMANTIC_SCHOLAR_API_KEY` and `SCOPUS_API_KEY`.
+- Scopus: new connector on Elsevier's official Scopus Search API (`TITLE-ABS-KEY` query, STANDARD view, 25 results). The key is sent in the `X-ELS-APIKey` header, never in a URL. Without a key it is left out, like IEEE Xplore. The STANDARD view has no abstract and only the first author, so Scopus records merge with other sources by DOI; records without a DOI are skipped (rule 1). Its citation counts are shown as Scopus counts (rule 2).
+**Changes:** PR 41 (Scopus connector, tests, About and landing pages, README Data sources, PRD F30).
+
 ## Session 16: Theme that matches the logo (2026-12-19)
 
 **Goal:** Ibrahim asked for a theme that matches the new logo.
