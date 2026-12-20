@@ -15,6 +15,22 @@ A running record of the work sessions on QuillVerge AI: what was decided, what c
 
 ---
 
+## Session 21: Phone layout check and fixes (2026-12-20)
+
+**Goal:** Ibrahim asked to check the phone layout and fix it if needed.
+**Decisions:**
+- Every page was checked at 320 px and 375 px wide with a real search, saved papers and the Compare view. Six problems were found; all are fixed. Wider screens look the same as before.
+- On phones the top links move into a menu button, because only 4 of the 10 links fit and the rest were hidden off-screen with no hint.
+**Changes:**
+- Header: menu button below 768 px (2-column list of all pages, closes after you pick one); the name shows next to the logo.
+- Landing: the Search button no longer gets cut off ("Sea").
+- Results: filters and sort fold behind a "Filters and sort" button on phones, so results start on the first screen.
+- Analytics, Assistant, Library: cards no longer push the page sideways (long venue names, long DOI links).
+- PDF report: no sideways scroll on phones (Fields column hidden on small screens only, long reference links wrap). The printed PDF keeps every column.
+- Footer leaves room for the chat button.
+- Two new frontend tests (phone menu, filter toggle).
+**Open questions / next steps:** check on a real phone after deploy.
+
 ## Session 20: Submission slides, team roles and future work (2026-12-20)
 
 **Goal:** Ibrahim asked to update the README with a Future work section, and to update the slides: roles and contributions for the 6-member team, a links slide ("Feel free to check the code at" the repo, "Check the Live App at" the site) and a thank-you slide last.

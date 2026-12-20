@@ -36,7 +36,7 @@ export function CitePanel({ papers, filename }: { papers: Paper[]; filename?: st
       </div>
       <pre
         aria-label="Formatted citation"
-        className="mt-3 max-h-72 overflow-auto rounded-lg border border-gray-200 bg-white p-3 text-sm whitespace-pre-wrap text-gray-800"
+        className="mt-3 max-h-72 overflow-auto rounded-lg border border-gray-200 bg-white p-3 text-sm whitespace-pre-wrap [overflow-wrap:anywhere] text-gray-800"
       >
         {text}
       </pre>

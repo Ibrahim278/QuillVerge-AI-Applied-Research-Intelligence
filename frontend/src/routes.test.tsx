@@ -109,6 +109,27 @@ test('landing page shows the tagline and a working search', async () => {
   expect(router.state.location.pathname).toBe('/results')
 })
 
+test('phone menu opens, links to every page and closes after navigating', async () => {
+  const { router } = renderAt('/about')
+  expect(screen.queryByRole('link', { name: 'Library' })).toBeInTheDocument()
+  fireEvent.click(screen.getByRole('button', { name: 'Open menu' }))
+  const menu = document.getElementById('phone-menu')!
+  expect(within(menu).getAllByRole('link')).toHaveLength(10)
+  fireEvent.click(within(menu).getByRole('link', { name: 'Library' }))
+  expect(router.state.location.pathname).toBe('/library')
+  expect(await screen.findByRole('button', { name: 'Open menu' })).toHaveAttribute('aria-expanded', 'false')
+  expect(document.getElementById('phone-menu')).toBeNull()
+})
+
+test('results filters toggle on phones', async () => {
+  renderAt('/results?q=bridge')
+  const toggle = screen.getByRole('button', { name: 'Filters and sort' })
+  expect(screen.getByLabelText('Filters')).toHaveClass('hidden')
+  fireEvent.click(toggle)
+  expect(screen.getByLabelText('Filters')).not.toHaveClass('hidden')
+  expect(toggle).toHaveTextContent('Hide filters')
+})
+
 test('search page submits the question and chosen fields', async () => {
   const { router } = renderAt('/search')
   fireEvent.change(screen.getByLabelText('Research question'), { target: { value: 'bridge fatigue' } })
