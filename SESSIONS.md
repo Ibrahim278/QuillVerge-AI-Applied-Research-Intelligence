@@ -25,7 +25,8 @@ A running record of the work sessions on QuillVerge AI: what was decided, what c
 **Changes:**
 - Deck rebuilt from 9 to 14 slides (project files `presentations/QuillVerge-NeuralAI.pptx` and its source script; the old versions are kept as `-v1`). New slides: team roles, what we built, live screenshots, contributions, future work, code and live-app links. Tech stack and diagram updated (Claude Opus 5.5, fastembed, Vercel and Render, five sources). Speaker notes run about 7 minutes.
 - README: "What works today" covers every shipped feature, a new Future work section, and a Team table with roles and contributions.
-**Open questions / next steps:** confirm the roles; run the evaluation; record the demo video.
+- Ibrahim kept the proposed roles (PR 45 merged) and then gave GitHub profiles for Ali, Fizza, Hania and Noor, now linked in the README Team table (PR 46).
+**Open questions / next steps:** run the evaluation; record the demo video; GitHub profile for Dua Farooq if wanted.
 
 ## Session 19: Live check and Semantic Scholar key (2026-12-20)
 
