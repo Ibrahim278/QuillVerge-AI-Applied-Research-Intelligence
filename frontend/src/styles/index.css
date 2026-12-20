@@ -1,10 +1,15 @@
 @import 'tailwindcss';
 
 @theme {
-  --color-brand-50: #eef4ff;
-  --color-brand-600: #3b5bdb;
-  --color-brand-700: #364fc7;
-  --color-brand-900: #1e2a5a;
+  /* Brand colours taken from the logo: deep navy, cyan-blue and a gold accent. */
+  --color-brand-50: #e6f6fc;
+  --color-brand-100: #c8ecf8;
+  --color-brand-300: #7dd8f5;
+  --color-brand-600: #0b6fa4;
+  --color-brand-700: #095a87;
+  --color-brand-800: #0c4a6e;
+  --color-brand-900: #0a2540;
+  --color-brand-accent: #f5b83d;
 
   /* Discipline colours, shared with the favicon. */
   --color-mechanical: #f08c00;
@@ -32,16 +37,17 @@ body,
 .dark {
   color-scheme: dark;
 
-  --color-gray-50: #0b0f19;
-  --color-gray-100: #1f2937;
-  --color-gray-200: #2b3544;
-  --color-gray-300: #4b5563;
-  --color-gray-400: #6b7280;
-  --color-gray-500: #9ca3af;
-  --color-gray-600: #b4bcc8;
-  --color-gray-700: #d1d5db;
-  --color-gray-800: #e5e7eb;
-  --color-gray-900: #f3f4f6;
+  /* Navy-tinted greys, to match the logo's background. */
+  --color-gray-50: #06111f;
+  --color-gray-100: #12233a;
+  --color-gray-200: #1c314b;
+  --color-gray-300: #3a5068;
+  --color-gray-400: #5d7189;
+  --color-gray-500: #94a6ba;
+  --color-gray-600: #b0bfd0;
+  --color-gray-700: #cfdae6;
+  --color-gray-800: #e3eaf2;
+  --color-gray-900: #f1f5f9;
 
   --color-red-50: #2a1215;
   --color-red-100: #3b1519;
@@ -72,37 +78,38 @@ body,
 
 /* White surfaces and brand text. Not variables: the hero keeps white text on brand blue. */
 .dark .bg-white {
-  background-color: #111827;
+  background-color: #0c1c30;
 }
-.dark .bg-brand-50 {
-  background-color: #1c2650;
+.dark .bg-brand-50,
+.dark .bg-brand-100 {
+  background-color: #0f2e44;
 }
 .dark .text-brand-700,
 .dark .hover\:text-brand-700:hover {
-  color: #a5b4fc;
+  color: #5fd3f5;
 }
 .dark .text-brand-800,
 .dark .text-brand-900 {
-  color: #c7d2fe;
+  color: #a5e8fa;
 }
 
 /* Charts draw with SVG attributes, which CSS can override. */
 .dark .recharts-cartesian-grid line,
 .dark svg [stroke='#e5e7eb'] {
-  stroke: #2b3544;
+  stroke: #1c314b;
 }
 .dark svg [stroke='#ffffff'],
 .dark svg [stroke='#fff'] {
-  stroke: #111827;
+  stroke: #0c1c30;
 }
 .dark .recharts-text,
 .dark .recharts-legend-item-text {
-  fill: #b4bcc8;
+  fill: #b0bfd0;
 }
 .dark .recharts-default-tooltip {
-  background-color: #111827 !important;
-  border-color: #2b3544 !important;
+  background-color: #0c1c30 !important;
+  border-color: #1c314b !important;
 }
 .dark .recharts-tooltip-cursor {
-  fill: #1f2937;
+  fill: #12233a;
 }

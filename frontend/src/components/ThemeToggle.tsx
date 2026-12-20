@@ -10,7 +10,7 @@ export function ThemeToggle() {
       onClick={() => setTheme(dark ? 'light' : 'dark')}
       aria-label={dark ? 'Switch to light mode' : 'Switch to dark mode'}
       title={dark ? 'Light mode' : 'Dark mode'}
-      className="shrink-0 rounded-md p-1.5 text-gray-600 hover:bg-gray-100 hover:text-gray-900"
+      className="shrink-0 rounded-md p-1.5 text-slate-300 hover:bg-white/10 hover:text-white"
     >
       {dark ? (
         <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
