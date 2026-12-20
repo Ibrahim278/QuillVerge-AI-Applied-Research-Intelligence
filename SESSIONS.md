@@ -15,6 +15,12 @@ A running record of the work sessions on QuillVerge AI: what was decided, what c
 
 ---
 
+## Session 19: Live check and Semantic Scholar key (2026-12-20)
+
+**Goal:** Ibrahim asked to check the live site after PRs 40 to 43.
+**Findings:** theme, refined logo, Scopus removal, chatbot intro and About sources are all live. But Semantic Scholar answered every new live search with HTTP 429 (4 of 4, after retries), the same as keyless calls from elsewhere, so the server is most likely not sending the key Ibrahim added.
+**Changes:** PR 44: `/health` now reports which optional keys the server has (`keys`, true or false only, never the values), and the Semantic Scholar key is stripped of stray spaces or newlines pasted with it.
+
 ## Session 18: Logo refinements (2026-12-20)
 
 **Goal:** Ibrahim asked whether the logo could be refined, and said go on four suggestions.
