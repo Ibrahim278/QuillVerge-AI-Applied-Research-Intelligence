@@ -31,5 +31,3 @@ services:
         sync: false
       - key: IEEE_XPLORE_API_KEY
         sync: false
-      - key: SCOPUS_API_KEY
-        sync: false

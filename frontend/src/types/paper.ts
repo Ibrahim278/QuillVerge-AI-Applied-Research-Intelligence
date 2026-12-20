@@ -8,7 +8,6 @@ export type Source =
   | 'arxiv'
   | 'pubmed'
   | 'ieee_xplore'
-  | 'scopus'
   | 'openreview'
 
 export interface Author {

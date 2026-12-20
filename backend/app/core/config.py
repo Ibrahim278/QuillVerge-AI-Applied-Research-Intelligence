@@ -42,7 +42,6 @@ class Settings(BaseSettings):
     openalex_api_key: str | None = None  # free; 10x the keyless daily budget
     ncbi_api_key: str | None = None
     ieee_xplore_api_key: str | None = None
-    scopus_api_key: str | None = None  # Elsevier key from dev.elsevier.com
 
     # Local storage.
     database_url: str = "sqlite:///./quillverge.sqlite3"
