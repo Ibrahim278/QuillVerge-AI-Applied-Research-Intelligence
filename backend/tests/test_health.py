@@ -28,3 +28,27 @@ def test_cors_allows_configured_origin_and_regex(monkeypatch):
         assert allowed("https://quillverge.vercel.app") == "https://quillverge.vercel.app"
         assert allowed("https://quillverge-git-main-ibrahim.vercel.app") == "https://quillverge-git-main-ibrahim.vercel.app"
         assert allowed("https://evil.example.com") is None
+
+
+def test_health_reports_which_keys_are_set_without_values(monkeypatch):
+    from fastapi.testclient import TestClient
+
+    from app.core.config import get_settings
+    from app.main import create_app
+
+    monkeypatch.setenv("SEMANTIC_SCHOLAR_API_KEY", "  s2-secret\n")
+    monkeypatch.setenv("NCBI_API_KEY", "   ")
+    get_settings.cache_clear()
+    with TestClient(create_app()) as api:
+        body = api.get("/health").json()
+    assert body["keys"]["semantic_scholar"] is True and body["keys"]["ncbi"] is False
+    assert "s2-secret" not in str(body)
+
+
+def test_semantic_scholar_key_is_stripped(monkeypatch):
+    from app.core.config import get_settings
+    from app.sources.semantic_scholar import SemanticScholarConnector
+
+    monkeypatch.setenv("SEMANTIC_SCHOLAR_API_KEY", " abc123\n")
+    get_settings.cache_clear()
+    assert SemanticScholarConnector._headers() == {"x-api-key": "abc123"}

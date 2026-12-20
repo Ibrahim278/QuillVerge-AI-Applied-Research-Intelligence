@@ -76,7 +76,8 @@ class SemanticScholarConnector:
 
     @staticmethod
     def _headers() -> dict[str, str]:
-        key = get_settings().semantic_scholar_api_key
+        # Strip stray spaces or newlines pasted into the dashboard with the key.
+        key = (get_settings().semantic_scholar_api_key or "").strip()
         return {"x-api-key": key} if key else {}
 
     async def _get(self, client: httpx.AsyncClient, url: str, params: dict[str, str | int]) -> httpx.Response:
