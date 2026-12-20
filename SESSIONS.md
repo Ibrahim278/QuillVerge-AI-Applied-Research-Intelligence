@@ -15,6 +15,15 @@ A running record of the work sessions on QuillVerge AI: what was decided, what c
 
 ---
 
+## Session 18: Logo refinements (2026-12-20)
+
+**Goal:** Ibrahim asked whether the logo could be refined, and said go on four suggestions.
+**Decisions:**
+- Simple mark `frontend/public/logo-mark.svg` (hand-drawn SVG: navy hexagon with a light-cyan edge, the page with a bar chart, six cyan and two gold nodes). It is used wherever the logo is 64 px or smaller: favicon, header, report page, app manifest. At 32 px the detailed logo became a blue blob; the mark stays readable down to 16 px, and its light edge shows on the navy header.
+- Detailed logo kept for the landing hero, README and app icons, but cleaned: five soft glow spots outside the hexagon were painted out (OpenCV inpainting) and replaced with crisp nodes, and the faint halo from the old grey background was trimmed.
+- The detailed logo stays a PNG: tracing it to a faithful vector was too slow for the deadline. The SVG master is the simple mark.
+**Changes:** PR 43.
+
 ## Session 17: Scopus source and new keys (2026-12-20)
 
 **Goal:** Ibrahim added a Semantic Scholar key and a Scopus key on Render. Make sure the names match and add Scopus as a source.
