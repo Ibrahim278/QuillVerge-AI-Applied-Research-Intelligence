@@ -15,6 +15,17 @@ A running record of the work sessions on QuillVerge AI: what was decided, what c
 
 ---
 
+## Session 23: Demo video (2026-12-20)
+
+**Goal:** Ibrahim asked for a 2:30 demo video of the software with tech-style background music and a female voiceover. Open with the problem and the solution, end with the repo and live app links, and leave out the team.
+**Decisions:**
+- Recorded on the live app at desktop width (1920x1080) after warming the bone-fracture demo question. Loading waits for AI answers are cut out, and the save-to-library part runs at 2x.
+- Voiceover: Kokoro TTS (open-weights, Apache 2.0), voice `af_heart`. Music: an original track synthesized in code, so there are no licensing questions.
+- Flow: problem, solution, search, cited answer, paper page (summary, citations per year, cite, human and AI reviews), term explainer, library and compare, insights, citation network and analytics, assistant chat, links.
+**Changes:** No code changes. The video (2:31, MP4) and the scripts that rebuild it are in the project files under `demo-video/`, not in git.
+**Open questions / next steps:**
+1. Re-record if the UI changes before submission (the recording script replays the whole flow in about 4 minutes).
+
 ## Session 22: Evaluation run on the live app (2026-12-20)
 
 **Goal:** Ibrahim asked for an evaluation check, documented. Run 15 cross-field questions against the live app and score them against the PRD section 11 targets.
