@@ -123,7 +123,7 @@ Research, however, is split up by discipline. Each field has its own journals, d
 | F27 | **Shareable search links** | A Share button on Results makes a link that opens the same results and AI answer for anyone. Built. | Could |
 | F28 | **Dark mode** | A light/dark toggle in the header. Follows the system setting until the user picks one, and remembers the choice in the browser. Built. | Could |
 | F29 | **Search report (PDF)** | A printable report of a search: AI answer and insights (labelled), top papers with metric sources, and references. Saved as PDF through the browser print window. Built. | Could |
-| F30 | **More sources** | IEEE Xplore and Scopus through their official APIs (each needs a key). Google Scholar and ResearchGate have no public API and forbid automated searching, so results and papers link out to them instead. Built. | Should |
+| F30 | **More sources** | IEEE Xplore through its official API (needs a free key). Google Scholar and ResearchGate have no public API and forbid automated searching, so results and papers link out to them instead. Built. | Should |
 
 ## 7. Non-functional requirements
 

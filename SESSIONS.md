@@ -22,6 +22,7 @@ A running record of the work sessions on QuillVerge AI: what was decided, what c
 - Key names the server reads: `SEMANTIC_SCHOLAR_API_KEY` and `SCOPUS_API_KEY`.
 - Scopus: new connector on Elsevier's official Scopus Search API (`TITLE-ABS-KEY` query, STANDARD view, 25 results). The key is sent in the `X-ELS-APIKey` header, never in a URL. Without a key it is left out, like IEEE Xplore. The STANDARD view has no abstract and only the first author, so Scopus records merge with other sources by DOI; records without a DOI are skipped (rule 1). Its citation counts are shown as Scopus counts (rule 2).
 **Changes:** PR 41 (Scopus connector, tests, About and landing pages, README Data sources, PRD F30).
+**Result:** live, Elsevier answered every search with HTTP 403. The key is valid, but Scopus Search only works from a subscribing university's network or with an Elsevier "InstToken", and Render is neither. Ibrahim chose to remove Scopus for now, so PR 42 reverts PR 41 (code, pages, README, PRD). To bring it back, get an InstToken, revert PR 42 and send the token in an `X-ELS-Insttoken` header.
 
 ## Session 16: Theme that matches the logo (2026-12-19)
 
