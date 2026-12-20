@@ -15,6 +15,18 @@ A running record of the work sessions on QuillVerge AI: what was decided, what c
 
 ---
 
+## Session 20: Submission slides, team roles and future work (2026-12-20)
+
+**Goal:** Ibrahim asked to update the README with a Future work section, and to update the slides: roles and contributions for the 6-member team, a links slide ("Feel free to check the code at" the repo, "Check the Live App at" the site) and a thank-you slide last.
+**Decisions:**
+- Team NeuralAI roles (proposed by Claude, from the names Ibrahim gave for the first deck; Ibrahim can change them): Ibrahim Irfan, team lead, AI and full stack; Ali Raza, backend and data sources; Fizza Fatima, frontend; Hania Batool, AI and retrieval; Noor Fatima, UI/UX and visual design; Dua Farooq, QA, evaluation and docs.
+- The deck now uses the logo-matched theme (navy, blue, cyan, gold) and the new logo.
+- Evaluation numbers stay labelled as targets, because the evaluation run has not happened yet.
+**Changes:**
+- Deck rebuilt from 9 to 14 slides (project files `presentations/QuillVerge-NeuralAI.pptx` and its source script; the old versions are kept as `-v1`). New slides: team roles, what we built, live screenshots, contributions, future work, code and live-app links. Tech stack and diagram updated (Claude Opus 5.5, fastembed, Vercel and Render, five sources). Speaker notes run about 7 minutes.
+- README: "What works today" covers every shipped feature, a new Future work section, and a Team table with roles and contributions.
+**Open questions / next steps:** confirm the roles; run the evaluation; record the demo video.
+
 ## Session 19: Live check and Semantic Scholar key (2026-12-20)
 
 **Goal:** Ibrahim asked to check the live site after PRs 40 to 43.

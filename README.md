@@ -32,6 +32,11 @@ QuillVerge is an AI-powered, **multi-page research web app** that works across *
 | **Paper details** | Authors, venue, DOI / arXiv / PubMed links, abstract, an AI summary (objective, method, results, limitations), citation metrics per source with fetch time, and a citations-per-year chart. |
 | **Reviews** | Published peer reviews by others (from Crossref and Europe PMC, with links), reader reviews with 1 to 5 stars, and an AI review of strengths, weaknesses, limitations and evidence, shown apart and clearly labelled. |
 | **Search history** | Every search is saved in your browser with its results and AI answer. Reopen it from **History** or **Recent searches** and it shows instantly, without searching again; **Search again** fetches fresh results. Remove one search or clear them all. Nothing is stored on the server. |
+| **Term translation** | Ask for any key term in a paper to be explained for a reader from another field, using only terms that appear in the paper. |
+| **Insights and Analytics** | Insights lists cross-field connections, transferable methods and research gaps, each citing the papers it comes from. Analytics charts papers per year by field, citation growth, field mix, top authors and venues; every chart downloads as a PNG. |
+| **Library, Compare and Network** | Save papers into collections with notes, compare two to four side by side (metrics, trends and a cited AI summary), and explore an interactive citation network map. |
+| **Assistant and chatbot** | The Assistant page chats over the papers of a search with [n] citations. The "Ask QuillVerge" chatbot on every page explains how to use the app and answers about the current results. |
+| **Export and share** | Cite any paper in APA, IEEE, Vancouver or BibTeX, share a search with a short link, download a PDF report, and see an estimate of the time each search saved. Light and dark mode. |
 | **Honest by design** | No invented papers or reviews. Every metric names its source and fetch time, citation counts from different sources are never mixed, and all AI content is labelled. If Claude is unavailable, search still works. |
 
 Screenshots from the live site (December 19, 2026):
@@ -348,13 +353,52 @@ The hour-by-hour plan to the deadline is in [ROADMAP.md](ROADMAP.md).
 - [x] Research assistant chat
 - [x] IEEE Xplore connector (on when `IEEE_XPLORE_API_KEY` is set)
 
+## Future work
+
+Ideas for after the hackathon, grouped by theme.
+
+**Accounts and collaboration**
+
+- Sign-in so search history and the Library sync across devices.
+- Shared team libraries with comments.
+
+**Deeper research**
+
+- Upload your own PDFs and ask questions across them.
+- Full-text reading of open-access papers, beyond abstracts.
+- Alerts when new papers match a saved search.
+
+**More sources**
+
+- IEEE Xplore turned on by default, plus Scopus through a university partnership (Elsevier needs an institutional token).
+- Standards, patents and clinical trials, which matter for engineering and health care.
+
+**Trust and quality**
+
+- Warnings for retracted papers and predatory journals.
+- A published evaluation benchmark that is rerun on every release.
+
+**Scale**
+
+- A paid server with no cold starts, and a persistent database, so reader reviews and share links survive redeploys.
+- Domains beyond the current four.
+
 ## Acknowledgements
 
 The initial idea builds on an open-source, MIT-licensed "AI Research Agent" prototype by Vaibhav Bhoyate ([vaibhavv-labs/AI-Research-Agent](https://github.com/vaibhavv-labs/AI-Research-Agent)), a small Python ReAct agent using Groq and web search.
 
 ## Team
 
-- **Ibrahim** ([@Ibrahim278](https://github.com/Ibrahim278))
+**Team NeuralAI**
+
+| Member | Role | Main contributions |
+|---|---|---|
+| **Ibrahim Irfan** ([@Ibrahim278](https://github.com/Ibrahim278)) | Team lead, AI and full stack | PRD, roadmap and architecture; the Claude layer (cited answers, summaries, AI reviews); deployment on Vercel and Render |
+| **Ali Raza** | Backend and data sources | Source connectors (OpenAlex, Semantic Scholar, arXiv, PubMed, IEEE Xplore); duplicate merging, rate limits and caching; citation network, reviews and share-link APIs |
+| **Fizza Fatima** | Frontend engineer | Search, Results, Paper, Library and Compare pages; search history, share links, citation export, dark mode and the PDF report |
+| **Hania Batool** | AI and retrieval engineer | Per-field query expansion and embedding rerank; term translation, Insights, the Assistant chat and the "Ask QuillVerge" chatbot |
+| **Noor Fatima** | UI/UX and visual design | Logo and logo-matched theme; Analytics charts; citation network map; landing page |
+| **Dua Farooq** | QA, evaluation and docs | Backend and frontend tests; evaluation plan and live checks; README, session log, slides and demo script |
 
 ## License
 
