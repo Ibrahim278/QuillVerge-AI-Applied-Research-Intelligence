@@ -11,10 +11,11 @@ import httpx
 from app.schemas import Discipline, Paper, PaperMetrics, SearchResult, Source, SourceStatus
 from app.sources.arxiv import ArxivConnector
 from app.sources.ieee_xplore import IeeeXploreConnector
-from app.sources import ieee_xplore
+from app.sources import ieee_xplore, scopus
 from app.sources.base import SearchHit, SourceConnector, make_client, normalize_title, paper_id
 from app.sources.openalex import OpenAlexConnector
 from app.sources.pubmed import PubMedConnector
+from app.sources.scopus import ScopusConnector
 from app.sources.semantic_scholar import SemanticScholarConnector
 
 CONNECTORS: dict[Source, SourceConnector] = {
@@ -23,9 +24,13 @@ CONNECTORS: dict[Source, SourceConnector] = {
     Source.ARXIV: ArxivConnector(),
     Source.PUBMED: PubMedConnector(),
     Source.IEEE_XPLORE: IeeeXploreConnector(),
+    Source.SCOPUS: ScopusConnector(),
 }
 # Sources that need a key the server may not have. Without it they are left out, not failed.
-OPTIONAL: dict[Source, Callable[[], bool]] = {Source.IEEE_XPLORE: ieee_xplore.enabled}
+OPTIONAL: dict[Source, Callable[[], bool]] = {
+    Source.IEEE_XPLORE: ieee_xplore.enabled,
+    Source.SCOPUS: scopus.enabled,
+}
 
 
 def active_sources() -> list[Source]:

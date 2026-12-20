@@ -2,12 +2,12 @@ import { Link } from 'react-router'
 import { useHealth } from '../api/hooks'
 import { AiLabel } from '../components/AiLabel'
 import { DisciplineBadge } from '../components/DisciplineBadge'
-import { DISCIPLINES } from '../types'
+import { DISCIPLINES, type Source } from '../types'
 
 const STEPS = [
   ['Ask', 'You type a research question in plain English and can pick fields.'],
   ['Expand', 'AI adds the words each field uses for the same idea, so a Civil paper on "structural health monitoring" is found for a question about "sensors".'],
-  ['Search', 'OpenAlex, Semantic Scholar, arXiv, PubMed and IEEE Xplore are searched at the same time. Duplicates are merged by DOI, arXiv ID or PubMed ID.'],
+  ['Search', 'OpenAlex, Semantic Scholar, arXiv, PubMed, IEEE Xplore and Scopus are searched at the same time. Duplicates are merged by DOI, arXiv ID or PubMed ID.'],
   ['Rank', 'Results are combined with reciprocal rank fusion, then re-ranked by meaning with a local embedding model (all-MiniLM-L6-v2).'],
   ['Explain', 'AI writes a cited answer, per-paper summaries and reviews, and cross-field insights, using only the papers that were found.'],
 ] as const
@@ -18,6 +18,7 @@ const SOURCES = [
   ['arXiv', 'https://info.arxiv.org/help/api/', 'Preprints in engineering and physics. No citation counts.'],
   ['PubMed', 'https://www.ncbi.nlm.nih.gov/books/NBK25501/', 'Health and life-science papers. No citation counts.'],
   ['IEEE Xplore', 'https://developer.ieee.org', 'IEEE journals and conferences (mostly electrical, electronic and computer engineering), with IEEE citation counts. Needs a free IEEE API key on the server.'],
+  ['Scopus', 'https://dev.elsevier.com', "Elsevier's abstract and citation database across all fields, with Scopus citation counts. Needs an Elsevier API key on the server."],
   ['Google Scholar and ResearchGate', 'https://scholar.google.com', 'Neither offers a public API, and their terms do not allow automated searching. QuillVerge gives you one-click links to run the same search or find a paper there instead.'],
   ['Crossref and Europe PMC', 'https://www.crossref.org/documentation/retrieve-metadata/rest-api/', 'Published peer reviews linked to a paper, where they exist.'],
 ] as const
@@ -33,6 +34,9 @@ const METRICS = [
   ['Time saved', 'A rough estimate under each search: queries × databases × 3 minutes (our assumption) for searching, plus 35 seconds per title and abstract for screening (mean measured by Howard et al. 2020). It leaves out reading full papers.'],
   ['Analytics', 'Worked out in your browser from one search\'s results (up to 60 papers), so they describe those results, not the whole field.'],
 ] as const
+
+// Sources that only run when the server has their key.
+const KEYED: Record<string, Source | undefined> = { 'IEEE Xplore': 'ieee_xplore', Scopus: 'scopus' }
 
 function H2({ children }: { children: string }) {
   return <h2 className="mt-10 text-lg font-semibold text-gray-900">{children}</h2>
@@ -83,9 +87,9 @@ export default function AboutPage() {
             </dt>
             <dd className="text-sm">
               {text}
-              {name === 'IEEE Xplore' && health.data?.sources && (
+              {KEYED[name] && health.data?.sources && (
                 <span className="ml-1 text-gray-500">
-                  {health.data.sources.includes('ieee_xplore')
+                  {health.data.sources.includes(KEYED[name]!)
                     ? 'Switched on for this server.'
                     : 'Not switched on yet on this server.'}
                 </span>
