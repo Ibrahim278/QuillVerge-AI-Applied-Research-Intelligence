@@ -12,6 +12,8 @@ Built for the **Pak Angels Hackathon**. See the full [Product Requirements Docum
 
 **Try it live:** [quillverge-ai.vercel.app](https://quillverge-ai.vercel.app) (API: [quillverge-api.onrender.com/docs](https://quillverge-api.onrender.com/docs)). The backend runs on a free Render server; a scheduled GitHub Action pings it every 10 minutes so it does not fall asleep. See [Deployment](#deployment).
 
+The use case for this project can be viewed on Ibrahim Irfan's Portfolio at: https://www.ibrahim-irfan.io/projects/quillverge-ai
+
 ---
 
 ## The problem

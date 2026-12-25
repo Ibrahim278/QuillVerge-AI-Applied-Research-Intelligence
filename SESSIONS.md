@@ -15,6 +15,13 @@ A running record of the work sessions on QuillVerge AI: what was decided, what c
 
 ---
 
+## Session 24: Portfolio link in the README (2026-12-25)
+
+**Goal:** Ibrahim asked for a statement in the README that points to the project's use case on their portfolio.
+**Decisions:** The statement keeps Ibrahim's wording and sits near the top, under the live app link.
+**Changes:** `README.md` and this entry. Docs only, no code changes.
+**Open questions / next steps:** None.
+
 ## Session 23: Demo video (2026-12-20)
 
 **Goal:** Ibrahim asked for a 2:30 demo video of the software with tech-style background music and a female voiceover. Open with the problem and the solution, end with the repo and live app links, and leave out the team.
